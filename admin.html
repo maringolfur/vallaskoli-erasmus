@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Martel:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/vallaskoli-logo.svg" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     body { background: var(--grjot-10); }
 
@@ -216,29 +217,30 @@
   </style>
 </head>
 <body>
-  <!-- Innskráningarskjár -->
+  <!-- Innskráningarskjár með Google -->
   <div id="login-screen" class="admin-login-wrap">
     <div class="admin-login-card">
-      <span class="pre-header">Vallaskóli · Stjórnborð</span>
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+        <img src="assets/vallaskoli-logo.svg" alt="Merki Vallaskóla" width="44" height="44" />
+        <div>
+          <span class="pre-header" style="margin:0;">Vallaskóli · Stjórnborð</span>
+        </div>
+      </div>
       <h1 style="font-size: 1.85rem; margin-bottom: 0.5rem;">Innskráning stjórnanda</h1>
       <p class="p-small" style="margin-bottom: 1.5rem;">
-        Skráðu þig inn með stjórnandalykilorði (<code>ADMIN_PASSWORD</code> á Vercel) til að breyta öllu efni vefsins og birta breytingar beint á netið.
+        Skráðu þig inn með Google-aðgangi skólans (<strong>mar@g.vallaskoli.is</strong>) til að breyta efni vefsins og birta breytingar beint á netið.
       </p>
 
       <div id="login-error" class="status-toast status-toast--err" hidden></div>
+      <div id="login-info" class="status-toast" hidden></div>
 
-      <form id="login-form">
-        <div class="form-group">
-          <label for="admin-password">Stjórnandalykilorð</label>
-          <input id="admin-password" type="password" class="form-control" required autocomplete="current-password" placeholder="Sláðu inn lykilorð..." />
-        </div>
-        <div class="btn-group" style="margin-top: 1.25rem;">
-          <button type="submit" class="btn btn--primary btn--sm" id="login-submit-btn">Skrá inn</button>
-          <button type="button" class="btn btn--secondary btn--sm" id="local-mode-btn">Opna í forskoðunarham</button>
-        </div>
-      </form>
+      <div id="google-signin-container" style="margin: 1.25rem 0; min-height: 44px;"></div>
 
-      <p class="p-small" style="margin-top: 1.5rem; color: var(--grjot-60);">
+      <div class="btn-group" style="margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--grjot-20);">
+        <button type="button" class="btn btn--secondary btn--sm" id="local-mode-btn">Opna í forskoðunarham</button>
+      </div>
+
+      <p class="p-small" style="margin-top: 1.25rem; color: var(--grjot-60);">
         <a href="index.html">← Til baka á vefsíðu Vallaskóla</a>
       </p>
     </div>
@@ -256,7 +258,7 @@
         <button type="button" class="btn btn--outline-white btn--sm" id="btn-preview">Forskoða vef</button>
         <button type="button" class="btn btn--outline-white btn--sm" id="btn-download">Sækja afrit (JSON)</button>
         <button type="button" class="btn btn--white btn--sm" id="btn-publish">Vista og birta á vef</button>
-        <a href="index.html" class="btn btn--outline-white btn--sm">Fara á vef</a>
+        <button type="button" class="btn btn--outline-white btn--sm" id="btn-signout">Skrá út</button>
       </div>
     </header>
 

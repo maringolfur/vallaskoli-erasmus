@@ -4,8 +4,10 @@
    ========================================================================== */
 
 let cmsData = null;
-let adminPassword = '';
+let googleIdToken = '';
+let signedInEmail = '';
 let isLocalMode = false;
+let editorBound = false;
 
 const COLOR_OPTIONS = [
   { value: 'vatn', label: 'Vatn (Aðalblár)' },
@@ -381,10 +383,10 @@ function bindEditorEvents() {
 
   // Vista og birta á vef (/api/save -> GitHub -> Vercel)
   document.getElementById('btn-publish').addEventListener('click', async () => {
-    if (isLocalMode || !adminPassword) {
+    if (isLocalMode || !googleIdToken) {
       localStorage.setItem('vallaskoli_preview_content', JSON.stringify(cmsData));
       showStatus(
-        'Þú ert í staðbundnum forskoðunarham (ekki skráð/ur inn með ADMIN_PASSWORD á Vercel). Breytingar voru vistaðar í forskoðun — þú getur líka smellt á „Sækja afrit (JSON)“.',
+        'Þú ert í staðbundnum forskoðunarham (ekki skráð/ur inn með Google). Breytingar voru vistaðar í forskoðun — þú getur líka smellt á „Sækja afrit (JSON)“.',
         'info'
       );
       return;
@@ -398,12 +400,14 @@ function bindEditorEvents() {
       const res = await fetch('/api/save', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'save', password: adminPassword, content: cmsData })
+        body: JSON.stringify({ action: 'save', idToken: googleIdToken, content: cmsData })
       });
       const data = await res.json();
       if (res.ok && data.ok) {
         localStorage.removeItem('vallaskoli_preview_content');
         showStatus(data.message || 'Vistað á GitHub! Vercel birtir uppfærsluna á 10–15 sekúndum.', 'ok');
+      } else if (data.code === 'TOKEN_INVALID') {
+        showStatus('Google innskráning er útrunnin (1 klst.). Smelltu á „Sækja afrit (JSON)“ til öryggis og skráðu þig inn aftur.', 'err');
       } else {
         showStatus(data.error || 'Villa við vistun.', 'err');
       }
@@ -414,16 +418,31 @@ function bindEditorEvents() {
       btn.textContent = 'Vista og birta á vef';
     }
   });
+
+  // Skrá út
+  const signoutBtn = document.getElementById('btn-signout');
+  if (signoutBtn) {
+    signoutBtn.addEventListener('click', () => {
+      googleIdToken = '';
+      signedInEmail = '';
+      isLocalMode = false;
+      if (window.google?.accounts?.id) {
+        window.google.accounts.id.disableAutoSelect();
+      }
+      document.getElementById('admin-app').hidden = true;
+      document.getElementById('login-screen').hidden = false;
+    });
+  }
 }
 
 /* ==========================================================================
-   Innskráning og ræsing
+   Google innskráning og ræsing
    ========================================================================== */
 async function enterAdmin(local = false) {
   isLocalMode = local;
   const badge = document.getElementById('mode-badge');
   if (badge) {
-    badge.textContent = local ? 'Forskoðunarhamur' : 'Innskráð/ur á Vercel';
+    badge.textContent = local ? 'Forskoðunarhamur' : signedInEmail || 'Innskráð/ur';
   }
 
   const res = await fetch(`content.json?v=${Date.now()}`, { cache: 'no-store' });
@@ -431,48 +450,97 @@ async function enterAdmin(local = false) {
 
   document.getElementById('login-screen').hidden = true;
   document.getElementById('admin-app').hidden = false;
+  window.scrollTo({ top: 0 });
   renderAll();
-  bindEditorEvents();
+  if (!editorBound) {
+    bindEditorEvents();
+    editorBound = true;
+  }
+}
+
+async function handleGoogleCredential(response) {
+  const loginErr = document.getElementById('login-error');
+  const loginInfo = document.getElementById('login-info');
+  loginErr.hidden = true;
+  loginInfo.hidden = false;
+  loginInfo.textContent = 'Staðfesti Google innskráningu...';
+
+  try {
+    const res = await fetch('/api/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'verify', idToken: response.credential })
+    });
+    const data = await res.json();
+    loginInfo.hidden = true;
+
+    if (res.ok && data.ok) {
+      googleIdToken = response.credential;
+      signedInEmail = data.email;
+      await enterAdmin(false);
+      if (!data.githubConfigured) {
+        showStatus(
+          `Velkomin/n ${data.email}! Athugið að enn þarf að bæta við GITHUB_TOKEN á Vercel til að „Vista og birta“ virki.`,
+          'info'
+        );
+      }
+    } else {
+      loginErr.hidden = false;
+      loginErr.textContent = data.error || 'Aðgangur bannaður.';
+    }
+  } catch {
+    loginInfo.hidden = true;
+    loginErr.hidden = false;
+    loginErr.textContent = 'Ekki náðist samband við /api/save á Vercel.';
+  }
+}
+
+async function initGoogleSignIn() {
+  const container = document.getElementById('google-signin-container');
+  const loginInfo = document.getElementById('login-info');
+
+  let clientId = '';
+  try {
+    const res = await fetch('/api/save', { method: 'GET', cache: 'no-store' });
+    if (res.ok) {
+      const cfg = await res.json();
+      clientId = cfg.googleClientId || '';
+    }
+  } catch {
+    // Staðbundið umhverfi án Vercel API
+  }
+
+  if (!clientId) {
+    loginInfo.hidden = false;
+    loginInfo.textContent =
+      'Google innskráning verður virk um leið og GOOGLE_CLIENT_ID hefur verið sett inn í Environment Variables á Vercel. Í millitíðinni getur þú notað „Opna í forskoðunarham“.';
+    return;
+  }
+
+  const renderBtn = () => {
+    if (!window.google?.accounts?.id) {
+      setTimeout(renderBtn, 150);
+      return;
+    }
+    window.google.accounts.id.initialize({
+      client_id: clientId,
+      callback: handleGoogleCredential,
+      auto_select: false
+    });
+    window.google.accounts.id.renderButton(container, {
+      theme: 'filled_blue',
+      size: 'large',
+      text: 'signin_with',
+      shape: 'rectangular',
+      locale: 'is',
+      width: 320
+    });
+  };
+  renderBtn();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  const loginForm = document.getElementById('login-form');
-  const loginErr = document.getElementById('login-error');
-
-  loginForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    loginErr.hidden = true;
-    const pwd = document.getElementById('admin-password').value;
-    const btn = document.getElementById('login-submit-btn');
-    btn.disabled = true;
-    btn.textContent = 'Athuga...';
-
-    try {
-      const res = await fetch('/api/save', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'verify', password: pwd })
-      });
-      const data = await res.json();
-      if (res.ok && data.ok) {
-        adminPassword = pwd;
-        await enterAdmin(false);
-        if (!data.githubConfigured) {
-          showStatus('Innskráning tókst! Athugið að enn þarf að bæta við GITHUB_TOKEN á Vercel til að „Vista og birta“ virki.', 'info');
-        }
-      } else {
-        loginErr.hidden = false;
-        loginErr.textContent = data.error || 'Rangt lykilorð eða /api/save ekki uppsett.';
-      }
-    } catch {
-      loginErr.hidden = false;
-      loginErr.textContent = 'Ekki náðist samband við /api/save (virkar þegar síðan er opin á Vercel). Þú getur notað „Opna í forskoðunarham“ hér til að prófa.';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Skrá inn';
-    }
-  });
-
+  initGoogleSignIn();
   document.getElementById('local-mode-btn').addEventListener('click', () => {
     enterAdmin(true);
   });

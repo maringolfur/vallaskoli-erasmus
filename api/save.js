@@ -1,25 +1,83 @@
-const crypto = require('crypto');
+// Vercel Serverless Function: Google ID Token auðkenning + vistun á content.json í GitHub
 
-function safeCompare(a, b) {
-  const bufA = Buffer.from(String(a || ''), 'utf8');
-  const bufB = Buffer.from(String(b || ''), 'utf8');
-  if (bufA.length !== bufB.length) return false;
-  return crypto.timingSafeEqual(bufA, bufB);
+function getAllowedAdmins() {
+  const raw = process.env.ADMIN_EMAILS || 'mar@g.vallaskoli.is';
+  return raw
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+async function verifyGoogleIdToken(idToken, expectedClientId) {
+  if (!idToken || typeof idToken !== 'string') {
+    return { ok: false, status: 401, error: 'Vantar Google auðkennislykil (ID token).' };
+  }
+
+  const res = await fetch(
+    `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`
+  );
+
+  if (!res.ok) {
+    return {
+      ok: false,
+      status: 401,
+      code: 'TOKEN_INVALID',
+      error: 'Google innskráning er útrunnin eða ógild. Vinsamlegast skráðu þig inn aftur.'
+    };
+  }
+
+  const info = await res.json();
+
+  if (expectedClientId && info.aud !== expectedClientId) {
+    return { ok: false, status: 401, error: 'Ógilt Google Client ID í auðkennislykli.' };
+  }
+
+  const emailVerified = info.email_verified === true || info.email_verified === 'true';
+  if (!emailVerified || !info.email) {
+    return { ok: false, status: 401, error: 'Google netfang er ekki staðfest.' };
+  }
+
+  const email = info.email.trim().toLowerCase();
+  const allowed = getAllowedAdmins();
+  if (!allowed.includes(email)) {
+    return {
+      ok: false,
+      status: 403,
+      error: `Aðgangur bannaður: Netfangið ${info.email} hefur ekki stjórnandaréttindi.`
+    };
+  }
+
+  return {
+    ok: true,
+    email: info.email,
+    name: info.name || info.email,
+    picture: info.picture || ''
+  };
 }
 
 module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
-  if (req.method !== 'POST') {
-    return res.status(405).json({ ok: false, error: 'Aðeins POST beiðnir eru leyfðar.' });
+  const googleClientId = process.env.GOOGLE_CLIENT_ID || '';
+
+  // GET: Skilar opinberu GOOGLE_CLIENT_ID fyrir innskráningarhnappinn á admin.html
+  if (req.method === 'GET') {
+    return res.status(200).json({
+      ok: true,
+      googleClientId,
+      githubConfigured: Boolean(process.env.GITHUB_TOKEN)
+    });
   }
 
-  const expectedPassword = process.env.ADMIN_PASSWORD;
-  if (!expectedPassword) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ ok: false, error: 'Aðeins GET og POST beiðnir eru leyfðar.' });
+  }
+
+  if (!googleClientId) {
     return res.status(503).json({
       ok: false,
-      code: 'ADMIN_PASSWORD_NOT_SET',
-      error: 'ADMIN_PASSWORD umhverfisbreyta hefur ekki verið sett upp á Vercel ennþá.'
+      code: 'GOOGLE_CLIENT_ID_NOT_SET',
+      error: 'GOOGLE_CLIENT_ID umhverfisbreyta hefur ekki verið sett upp á Vercel ennþá.'
     });
   }
 
@@ -32,15 +90,20 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  const { action, password, content } = body || {};
+  const { action, idToken, content } = body || {};
 
-  if (!password || !safeCompare(password, expectedPassword)) {
-    return res.status(401).json({ ok: false, error: 'Rangt lykilorð.' });
+  // Staðfesta Google innskráningu og að netfang sé í ADMIN_EMAILS (sjálfgefið mar@g.vallaskoli.is)
+  const auth = await verifyGoogleIdToken(idToken, googleClientId);
+  if (!auth.ok) {
+    return res.status(auth.status).json({ ok: false, code: auth.code, error: auth.error });
   }
 
   if (action === 'verify') {
     return res.status(200).json({
       ok: true,
+      email: auth.email,
+      name: auth.name,
+      picture: auth.picture,
       githubConfigured: Boolean(process.env.GITHUB_TOKEN)
     });
   }
@@ -93,7 +156,7 @@ module.exports = async function handler(req, res) {
     const encoded = Buffer.from(prettyJson, 'utf8').toString('base64');
 
     const putPayload = {
-      message: 'Uppfærsla úr stjórnborði Vallaskóla (content.json)',
+      message: `Uppfærsla úr stjórnborði Vallaskóla (${auth.email})`,
       content: encoded,
       branch
     };
@@ -120,7 +183,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({
       ok: true,
       commitSha: result.commit?.sha || '',
-      message: 'Vistað á GitHub! Vercel uppfærir vefsíðuna sjálfkrafa á um 10–15 sekúndum.'
+      message: `Vistað af ${auth.email}! Vercel uppfærir vefsíðuna sjálfkrafa á um 10–15 sekúndum.`
     });
   } catch (err) {
     return res.status(500).json({

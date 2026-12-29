@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stjórnborð (Admin) | Vallaskóli – Erasmus+ og Nordplus</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Martel:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { background: var(--grjot-10); }
+
+    .admin-login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .admin-login-card {
+      background: var(--sky);
+      border: 1px solid var(--grjot-30);
+      border-top: 6px solid var(--vatn-100);
+      max-width: 480px;
+      width: 100%;
+      padding: 2.5rem;
+      box-shadow: 0 16px 40px rgba(1, 45, 152, 0.08);
+    }
+
+    .admin-shell {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: calc(100vh - 72px);
+    }
+
+    .admin-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: var(--vatn-100);
+      color: var(--sky);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .admin-topbar__title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--sky);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .admin-topbar__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .admin-sidebar {
+      background: var(--sky);
+      border-right: 1px solid var(--grjot-30);
+      padding: 1.25rem 0;
+    }
+
+    .admin-nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-left: 4px solid transparent;
+      padding: 0.8rem 1.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--grjot-80);
+      cursor: pointer;
+      display: block;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .admin-nav-btn:hover {
+      background: var(--grjot-10);
+      color: var(--vatn-100);
+    }
+
+    .admin-nav-btn.is-active {
+      background: var(--himinn-10);
+      color: var(--vatn-100);
+      border-left-color: var(--vatn-100);
+    }
+
+    .admin-main {
+      padding: 2rem 2.25rem 4rem;
+      max-width: 960px;
+      width: 100%;
+    }
+
+    .admin-panel[hidden] { display: none; }
+
+    .editor-card {
+      background: var(--sky);
+      border: 1px solid var(--grjot-30);
+      border-top: 4px solid var(--vatn-100);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .editor-card__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--grjot-20);
+    }
+
+    .editor-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .btn--danger {
+      background: var(--eldur-10);
+      color: #9E2A2A;
+      border: 2px solid var(--eldur-100);
+      font-size: 0.875rem;
+      padding: 0.35rem 0.8rem;
+    }
+
+    .btn--danger:hover {
+      background: var(--eldur-100);
+      color: var(--sky);
+    }
+
+    .status-toast {
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      font-size: 0.98rem;
+      border-left: 5px solid var(--vatn-100);
+      background: var(--himinn-10);
+      color: var(--vatn-100);
+    }
+
+    .status-toast--ok {
+      border-left-color: var(--gras-100);
+      background: var(--gras-10);
+      color: #1B5439;
+    }
+
+    .status-toast--err {
+      border-left-color: var(--eldur-100);
+      background: var(--eldur-10);
+      color: #9E2A2A;
+    }
+
+    .status-toast[hidden] { display: none; }
+
+    .checkbox-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.35rem;
+    }
+
+    .checkbox-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 860px) {
+      .admin-shell { grid-template-columns: 1fr; }
+      .admin-sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--grjot-30);
+        display: flex;
+        overflow-x: auto;
+        padding: 0.5rem;
+      }
+      .admin-nav-btn {
+        white-space: nowrap;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        width: auto;
+      }
+      .admin-nav-btn.is-active {
+        border-left-color: transparent;
+        border-bottom-color: var(--vatn-100);
+      }
+      .admin-main { padding: 1.25rem; }
+      .editor-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Innskráningarskjár -->
+  <div id="login-screen" class="admin-login-wrap">
+    <div class="admin-login-card">
+      <span class="pre-header">Vallaskóli · Stjórnborð</span>
+      <h1 style="font-size: 1.85rem; margin-bottom: 0.5rem;">Innskráning stjórnanda</h1>
+      <p class="p-small" style="margin-bottom: 1.5rem;">
+        Skráðu þig inn með stjórnandalykilorði (<code>ADMIN_PASSWORD</code> á Vercel) til að breyta öllu efni vefsins og birta breytingar beint á netið.
+      </p>
+
+      <div id="login-error" class="status-toast status-toast--err" hidden></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="admin-password">Stjórnandalykilorð</label>
+          <input id="admin-password" type="password" class="form-control" required autocomplete="current-password" placeholder="Sláðu inn lykilorð..." />
+        </div>
+        <div class="btn-group" style="margin-top: 1.25rem;">
+          <button type="submit" class="btn btn--primary btn--sm" id="login-submit-btn">Skrá inn</button>
+          <button type="button" class="btn btn--secondary btn--sm" id="local-mode-btn">Opna í forskoðunarham</button>
+        </div>
+      </form>
+
+      <p class="p-small" style="margin-top: 1.5rem; color: var(--grjot-60);">
+        <a href="index.html">← Til baka á vefsíðu Vallaskóla</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Aðalstjórnborð -->
+  <div id="admin-app" hidden>
+    <header class="admin-topbar">
+      <div class="admin-topbar__title">
+        <span>Stjórnborð · Vallaskóli Erasmus+ &amp; Nordplus</span>
+        <span id="mode-badge" class="tag" style="margin:0; background:rgba(255,255,255,0.18); color:#fff;">Tengt</span>
+      </div>
+      <div class="admin-topbar__actions">
+        <button type="button" class="btn btn--outline-white btn--sm" id="btn-preview">Forskoða vef</button>
+        <button type="button" class="btn btn--outline-white btn--sm" id="btn-download">Sækja afrit (JSON)</button>
+        <button type="button" class="btn btn--white btn--sm" id="btn-publish">Vista og birta á vef</button>
+        <a href="index.html" class="btn btn--outline-white btn--sm">Fara á vef</a>
+      </div>
+    </header>
+
+    <div class="admin-shell">
+      <aside class="admin-sidebar" aria-label="Hlutar vefsins">
+        <button type="button" class="admin-nav-btn is-active" data-section="site">1. Grunnupplýsingar &amp; tenglar</button>
+        <button type="button" class="admin-nav-btn" data-section="hero">2. Forsíða (Hero) &amp; lykiltölur</button>
+        <button type="button" class="admin-nav-btn" data-section="programs">3. Um Erasmus+ &amp; Nordplus</button>
+        <button type="button" class="admin-nav-btn" data-section="manifesto">4. Stefnuyfirlýsing (4 stoðir)</button>
+        <button type="button" class="admin-nav-btn" data-section="projects">5. Verkefni 2025–2027</button>
+        <button type="button" class="admin-nav-btn" data-section="parents">6. Fyrir foreldra &amp; krítería</button>
+        <button type="button" class="admin-nav-btn" data-section="timeline">7. Ferðir &amp; tímalína (B)</button>
+        <button type="button" class="admin-nav-btn" data-section="aisera">8. AISERA &amp; lönd (B)</button>
+        <button type="button" class="admin-nav-btn" data-section="team">9. Teymi, samband &amp; fótur</button>
+      </aside>
+
+      <main class="admin-main">
+        <div id="status-toast" class="status-toast" role="status" hidden></div>
+
+        <!-- 1. Grunnupplýsingar -->
+        <section class="admin-panel" data-panel="site">
+          <h2>Grunnupplýsingar og tenglar</h2>
+          <p class="p-small" style="margin-bottom:1.5rem;">Breytingar hér uppfæra haus, tengiliðaupplýsingar, „Hafa samband“-netfang og opinbera hlekki á öllum síðum.</p>
+          <div class="editor-card">
+            <div class="editor-grid-2">
+              <div class="form-group">
+                <label>Heiti skóla</label>
+                <input class="form-control" data-bind="site.schoolName" />
+              </div>
+              <div class="form-group">
+                <label>Undirtitill í haus</label>
+                <input class="form-control" data-bind="site.subtitle" />
+              </div>
+              <div class="form-group">
+                <label>Heimilisfang</label>
+                <input class="form-control" data-bind="site.address" />
+              </div>
+              <div class="form-group">
+                <label>Sveitarfélag</label>
+                <input class="form-control" data-bind="site.municipality" />
+              </div>
+              <div class="form-group">
+                <label>Sími</label>
+                <input class="form-control" data-bind="site.phone" />
+              </div>
+              <div class="form-group">
+                <label>Netfang fyrir „Hafa samband“-hnappinn</label>
+                <input class="form-control" type="email" data-bind="site.email" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Texti í efri blárri stiku</label>
+              <input class="form-control" data-bind="site.topBarText" />
+            </div>
+            <div class="editor-grid-2">
+              <div class="form-group">
+                <label>Heimasíða skólans (URL)</label>
+                <input class="form-control" data-bind="site.schoolWebsite" />
+              </div>
+              <div class="form-group">
+                <label>Erasmus+ á Íslandi (URL)</label>
+                <input class="form-control" data-bind="site.erasmusIcelandUrl" />
+              </div>
+              <div class="form-group">
+                <label>Handbók Erasmus+ (URL)</label>
+                <input class="form-control" data-bind="site.erasmusGuideUrl" />
+              </div>
+              <div class="form-group">
+                <label>Blær hönnunarkerfi (URL)</label>
+                <input class="form-control" data-bind="site.blaerUrl" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Hero & Lykiltölur -->
+        <section class="admin-panel" data-panel="hero" hidden>
+          <h2>Forsíða (Hero) og lykiltölur</h2>
+          <div class="editor-card">
+            <h4>Aðalfyrirsögn og inngangur</h4>
+            <div class="form-group">
+              <label>Yfirfyrirsögn (Caps)</label>
+              <input class="form-control" data-bind="hero.preHeader" />
+            </div>
+            <div class="form-group">
+              <label>Aðalfyrirsögn (H1)</label>
+              <input class="form-control" data-bind="hero.title" />
+            </div>
+            <div class="form-group">
+              <label>Inngangstexti</label>
+              <textarea rows="3" class="form-control" data-bind="hero.lead"></textarea>
+            </div>
+            <div class="editor-grid-2">
+              <div class="form-group">
+                <label>Aðalhnappur (Primary)</label>
+                <input class="form-control" data-bind="hero.primaryBtn" />
+              </div>
+              <div class="form-group">
+                <label>Aukahnappur (Secondary)</label>
+                <input class="form-control" data-bind="hero.secondaryBtn" />
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-card">
+            <h4>Bláa kynningarkortið í Hero</h4>
+            <div class="editor-grid-2">
+              <div class="form-group">
+                <label>Merki efst á korti</label>
+                <input class="form-control" data-bind="hero.panelTag" />
+              </div>
+              <div class="form-group">
+                <label>Fyrirsögn korts</label>
+                <input class="form-control" data-bind="hero.panelTitle" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Texti korts</label>
+              <textarea rows="3" class="form-control" data-bind="hero.panelText"></textarea>
+            </div>
+            <div class="editor-grid-2">
+              <div class="form-group">
+                <label>Tala 1</label>
+                <input class="form-control" data-bind="hero.panelStat1Number" />
+              </div>
+              <div class="form-group">
+                <label>Skýring 1</label>
+                <input class="form-control" data-bind="hero.panelStat1Label" />
+              </div>
+              <div class="form-group">
+                <label>Tala 2</label>
+                <input class="form-control" data-bind="hero.panelStat2Number" />
+              </div>
+              <div class="form-group">
+                <label>Skýring 2</label>
+                <input class="form-control" data-bind="hero.panelStat2Label" />
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-card">
+            <h4>Lykiltöluborði (4 dálkar)</h4>
+            <div id="editor-stats"></div>
+          </div>
+        </section>
+
+        <!-- 3. Um Erasmus+ & Nordplus -->
+        <section class="admin-panel" data-panel="programs" hidden>
+          <h2>Um Erasmus+ og Nordplus</h2>
+          <div class="editor-card">
+            <div class="form-group">
+              <label>Yfirfyrirsögn</label>
+              <input class="form-control" data-bind="programs.preHeader" />
+            </div>
+            <div class="form-group">
+              <label>Fyrirsögn</label>
+              <input class="form-control" data-bind="programs.title" />
+            </div>
+            <div class="form-group">
+              <label>Inngangur</label>
+              <textarea rows="3" class="form-control" data-bind="programs.intro"></textarea>
+            </div>
+          </div>
+          <div class="editor-card">
+            <h4>Erasmus+ kort</h4>
+            <div class="editor-grid-2">
+              <div class="form-group"><label>Merki</label><input class="form-control" data-bind="programs.erasmusTag" /></div>
+              <div class="form-group"><label>Titill</label><input class="form-control" data-bind="programs.erasmusTitle" /></div>
+            </div>
+            <div class="form-group"><label>Málsgrein 1</label><textarea rows="3" class="form-control" data-bind="programs.erasmusP1"></textarea></div>
+            <div class="form-group"><label>Málsgrein 2</label><textarea rows="3" class="form-control" data-bind="programs.erasmusP2"></textarea></div>
+          </div>
+          <div class="editor-card">
+            <h4>Nordplus kort</h4>
+            <div class="editor-grid-2">
+              <div class="form-group"><label>Merki</label><input class="form-control" data-bind="programs.nordplusTag" /></div>
+              <div class="form-group"><label>Titill</label><input class="form-control" data-bind="programs.nordplusTitle" /></div>
+            </div>
+            <div class="form-group"><label>Málsgrein 1</label><textarea rows="3" class="form-control" data-bind="programs.nordplusP1"></textarea></div>
+            <div class="form-group"><label>Málsgrein 2</label><textarea rows="3" class="form-control" data-bind="programs.nordplusP2"></textarea></div>
+          </div>
+        </section>
+
+        <!-- 4. Stefnuyfirlýsing -->
+        <section class="admin-panel" data-panel="manifesto" hidden>
+          <h2>Stefnuyfirlýsing Vallaskóla</h2>
+          <div class="editor-card">
+            <div class="form-group"><label>Yfirfyrirsögn</label><input class="form-control" data-bind="manifesto.preHeader" /></div>
+            <div class="form-group"><label>Fyrirsögn</label><input class="form-control" data-bind="manifesto.title" /></div>
+            <div class="form-group"><label>Inngangur</label><textarea rows="2" class="form-control" data-bind="manifesto.intro"></textarea></div>
+          </div>
+          <div id="editor-pillars"></div>
+        </section>
+
+        <!-- 5. Verkefni -->
+        <section class="admin-panel" data-panel="projects" hidden>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+            <h2 style="margin:0;">Verkefni á forsíðu</h2>
+            <button type="button" class="btn btn--primary btn--sm" id="btn-add-project">+ Bæta við verkefni</button>
+          </div>
+          <div class="editor-card">
+            <div class="form-group"><label>Yfirfyrirsögn</label><input class="form-control" data-bind="projectsSection.preHeader" /></div>
+            <div class="form-group"><label>Fyrirsögn</label><input class="form-control" data-bind="projectsSection.title" /></div>
+            <div class="form-group"><label>Inngangur</label><textarea rows="2" class="form-control" data-bind="projectsSection.intro"></textarea></div>
+          </div>
+          <div id="editor-projects"></div>
+        </section>
+
+        <!-- 6. Fyrir foreldra -->
+        <section class="admin-panel" data-panel="parents" hidden>
+          <h2>Fyrir nemendur og foreldra</h2>
+          <div class="editor-card">
+            <div class="form-group"><label>Yfirfyrirsögn</label><input class="form-control" data-bind="parents.preHeader" /></div>
+            <div class="form-group"><label>Fyrirsögn</label><input class="form-control" data-bind="parents.title" /></div>
+            <div class="form-group"><label>Inngangur</label><textarea rows="2" class="form-control" data-bind="parents.intro"></textarea></div>
+          </div>
+
+          <h3>4 skref í umsóknarferlinu</h3>
+          <div id="editor-steps"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin:2rem 0 1rem;">
+            <h3 style="margin:0;">Algengar spurningar / Krítería</h3>
+            <button type="button" class="btn btn--primary btn--sm" id="btn-add-faq">+ Bæta við spurningu</button>
+          </div>
+          <div id="editor-faqs"></div>
+        </section>
+
+        <!-- 7. Ferðir & Tímalína -->
+        <section class="admin-panel" data-panel="timeline" hidden>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+            <h2 style="margin:0;">Ferðir og tímalína (ferdir.html)</h2>
+            <button type="button" class="btn btn--primary btn--sm" id="btn-add-timeline">+ Bæta við færslu á tímalínu</button>
+          </div>
+
+          <div class="editor-card">
+            <h4>Haus og tilvitnun á ferðasíðu</h4>
+            <div class="editor-grid-2">
+              <div class="form-group"><label>Yfirfyrirsögn</label><input class="form-control" data-bind="tripsPage.preHeader" /></div>
+              <div class="form-group"><label>Aðalfyrirsögn</label><input class="form-control" data-bind="tripsPage.title" /></div>
+            </div>
+            <div class="form-group"><label>Inngangur</label><textarea rows="2" class="form-control" data-bind="tripsPage.lead"></textarea></div>
+            <div class="form-group"><label>Tilvitnun (Quote card)</label><textarea rows="2" class="form-control" data-bind="tripsPage.quoteText"></textarea></div>
+            <div class="form-group"><label>Höfundur tilvitnunar</label><input class="form-control" data-bind="tripsPage.quoteAuthor" /></div>
+          </div>
+
+          <div id="editor-timeline"></div>
+        </section>
+
+        <!-- 8. AISERA & Lönd -->
+        <section class="admin-panel" data-panel="aisera" hidden>
+          <h2>AISERA og samstarfslönd (ferdir.html)</h2>
+          <div class="editor-card">
+            <h4>AISERA kynning</h4>
+            <div class="form-group"><label>Yfirfyrirsögn</label><input class="form-control" data-bind="tripsPage.aisera.preHeader" /></div>
+            <div class="form-group"><label>Fyrirsögn</label><input class="form-control" data-bind="tripsPage.aisera.title" /></div>
+            <div class="form-group"><label>Inngangur</label><textarea rows="2" class="form-control" data-bind="tripsPage.aisera.intro"></textarea></div>
+          </div>
+          <div id="editor-aisera-cards"></div>
+
+          <h3 style="margin-top:2rem;">Lönd eftir landshlutum</h3>
+          <div id="editor-countries"></div>
+        </section>
+
+        <!-- 9. Teymi, samband & fótur -->
+        <section class="admin-panel" data-panel="team" hidden>
+          <h2>Erasmus+ teymið, samband og fótur</h2>
+          <div class="editor-card">
+            <h4>Erasmus+ teymi Vallaskóla</h4>
+            <div class="form-group"><label>Fyrirsögn</label><input class="form-control" data-bind="team.title" /></div>
+            <div class="form-group"><label>Lýsing</label><textarea rows="3" class="form-control" data-bind="team.description"></textarea></div>
+            <div class="form-group"><label>Leiðarljós</label><input class="form-control" data-bind="team.values" /></div>
+            <div class="form-group">
+              <label>Fulltrúar í teyminu (eitt nafn í línu)</label>
+              <textarea rows="5" class="form-control" id="editor-team-members"></textarea>
+            </div>
+          </div>
+
+          <div class="editor-card">
+            <h4>„Hafa samband“ svæði og efnisflokkar</h4>
+            <div class="form-group"><label>Yfirfyrirsögn</label><input class="form-control" data-bind="contact.ctaPreHeader" /></div>
+            <div class="form-group"><label>Fyrirsögn</label><input class="form-control" data-bind="contact.ctaTitle" /></div>
+            <div class="form-group"><label>Texti</label><textarea rows="2" class="form-control" data-bind="contact.ctaText"></textarea></div>
+            <div class="form-group">
+              <label>Valmöguleikar í samskiptaglugga (einn flokkur í línu)</label>
+              <textarea rows="5" class="form-control" id="editor-contact-topics"></textarea>
+            </div>
+          </div>
+
+          <div class="editor-card">
+            <h4>Fótur – ESB / Erasmus+ og Nordplus merkingar</h4>
+            <div class="form-group"><label>ESB titill</label><input class="form-control" data-bind="footer.euTitle" /></div>
+            <div class="form-group"><label>ESB fyrirvari</label><textarea rows="3" class="form-control" data-bind="footer.euDisclaimer"></textarea></div>
+            <div class="form-group"><label>Nordplus titill</label><input class="form-control" data-bind="footer.nordplusTitle" /></div>
+            <div class="form-group"><label>Nordplus texti</label><textarea rows="2" class="form-control" data-bind="footer.nordplusDisclaimer"></textarea></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+{
+  "site": {
+    "schoolName": "Vallaskóli",
+    "subtitle": "Erasmus+ og Nordplus",
+    "topBarText": "Vallaskóli · Sólvellir 2, 800 Selfossi · Sveitarfélagið Árborg",
+    "address": "Sólvellir 2, 800 Selfossi",
+    "municipality": "Sveitarfélagið Árborg",
+    "phone": "480 5800",
+    "email": "vallaskoli@vallaskoli.is",
+    "schoolWebsite": "https://www.vallaskoli.is",
+    "erasmusIcelandUrl": "https://island.is/v/erasmusplus",
+    "erasmusGuideUrl": "https://erasmus-plus.ec.europa.eu/erasmus-programme-guide",
+    "blaerUrl": "https://blaer.arborg.is"
+  },
+  "hero": {
+    "preHeader": "Alþjóðastarf Vallaskóla",
+    "title": "Erasmus+ og Nordplus í Vallaskóla",
+    "lead": "Heimurinn er okkar kennslustofa. Frá árinu 2022 hefur Vallaskóli verið stoltur Erasmus+ faggiltur skóli þar sem alþjóðlegt samstarf, skuggaheimsóknir, nemendaskipti og norræn nýsköpun auðga daglegt skólastarf.",
+    "primaryBtn": "Hafa samband við skólann",
+    "secondaryBtn": "Skoða ferðir og sögur (2022–2027)",
+    "panelTag": "Faggilding 2022–2027 · KA121-SCH",
+    "panelTitle": "Lærdómssamfélag án landamæra",
+    "panelText": "Áfangaskýrsla Vallaskóla hlaut toppeinkunn hjá Rannís og skólanum var boðið að kynna alþjóðastarf sitt á ársfundi Rannís. Á næsta skólaári bætist við nýtt Nordplus Junior samstarfsverkefni með Eistlandi.",
+    "panelStat1Number": "60+",
+    "panelStat1Label": "kennarar og stjórnendur erlendis",
+    "panelStat2Number": "30+",
+    "panelStat2Label": "nemendur í námsferðum"
+  },
+  "stats": [
+    { "number": "2022–2027", "label": "Erasmus+ faggilding Vallaskóla" },
+    { "number": "10 lönd", "label": "heimsótt um alla Evrópu" },
+    { "number": "60+", "label": "kennarar og stjórnendur í þróun" },
+    { "number": "30+", "label": "nemendur í evrópsku samstarfi" }
+  ],
+  "programs": {
+    "preHeader": "Tvær sterkar áætlanir",
+    "title": "Um Erasmus+ og Nordplus í Vallaskóla",
+    "intro": "Alþjóðasamvinna á sér djúpar rætur í sögu Vallaskóla, allt frá heimsóknum frá vinabænum Fuglafirði í Færeyjum. Í dag byggjum við á þeim trausta grunni með virkri þátttöku í tveimur öflugum menntaáætlunum.",
+    "erasmusTag": "Evrópusamstarf · KA121-SCH",
+    "erasmusTitle": "Erasmus+",
+    "erasmusP1": "Erasmus+ er styrkjaáætlun Evrópusambandsins fyrir menntun, þjálfun, æskulýðsstarf og íþróttir. Á Íslandi er það Rannís sem hýsir Landsskrifstofu Erasmus+ og heldur utan um styrki og ráðgjöf.",
+    "erasmusP2": "Með Erasmus+ faggildingunni fara kennarar og stjórnendur Vallaskóla í skuggaheimsóknir (Job Shadowing) og á sérhæfð námskeið, nemendur fara í alþjóðlegar námsferðir og skólinn tekur á móti erlendum gestum.",
+    "nordplusTag": "Norrænt og eystrasaltssamstarf",
+    "nordplusTitle": "Nordplus",
+    "nordplusP1": "Nordplus er menntaáætlun Norrænu ráðherranefndarinnar sem styrkir samstarf skóla á Norðurlöndum og í Eystrasaltsríkjunum. Áherslan er á þekkingarmiðlun, nýsköpun í kennsluháttum og lifandi tengsl milli nemenda og kennara.",
+    "nordplusP2": "Skólaárið 2026–2027 leiðir Vallaskóli, í samstarfi við Tartu Raatuse skóla í Eistlandi, Nordplus Junior verkefnið AISERA um sjálfstraust nemenda og minnkun gervigreindarkvíða."
+  },
+  "manifesto": {
+    "preHeader": "Stefnuyfirlýsing um alþjóðasamstarf",
+    "title": "Vallaskóli: Glugginn til Evrópu",
+    "intro": "Alþjóðlegt samstarf er ekki aðeins verkefni á blaði heldur lifandi drifkraftur sem auðgar allt skólastarf Vallaskóla. Starfið byggir á fjórum meginstoðum.",
+    "pillars": [
+      {
+        "badge": "Stoð 1",
+        "color": "vatn",
+        "title": "Lærdómssamfélag án landamæra",
+        "text": "Með skuggaheimsóknum og sérhæfðum námskeiðum eflum við fagmennsku, innleiðum nýjar kennsluaðferðir og stafrænar lausnir. Við hættum aldrei að læra."
+      },
+      {
+        "badge": "Stoð 2",
+        "color": "gras",
+        "title": "Heimsborgarar framtíðarinnar",
+        "text": "Nemendur kynnast daglegu lífi jafnaldra sinna í Evrópu og öðlast umburðarlyndi, víðsýni, sjálfstæði og samskiptahæfni sem nýtist út lífið."
+      },
+      {
+        "badge": "Stoð 3",
+        "color": "himinn",
+        "title": "Traustur grunnur og sterk tengsl",
+        "text": "Við ræktum vináttubönd allt frá Fuglafirði í Færeyjum til Norðurlanda, Eystrasaltslanda og Mið- og Suður-Evrópu."
+      },
+      {
+        "badge": "Stoð 4",
+        "color": "jord",
+        "title": "Eflumst saman sem fagfólk",
+        "text": "Starfsfólk vex í starfi, sjálfsmynd nemenda styrkist og foreldrar sjá börn sín koma heim með breiðari sýn á heiminn."
+      }
+    ]
+  },
+  "projectsSection": {
+    "preHeader": "Verkefni og áherslur 2025–2027",
+    "title": "Hvað er á döfinni í alþjóðastarfinu?",
+    "intro": "Hér má sjá yfirlit yfir helstu samstarfsverkefni, nemendaferðir og starfsþróunarferðir Vallaskóla. Á undirsíðunni Ferðir og sögur er ítarleg tímalína frá árinu 2022.",
+    "items": [
+      {
+        "tag": "Nordplus Junior · 2026–2027",
+        "color": "gras",
+        "title": "AISERA: Sjálfstraust nemenda og minnkun gervigreindarkvíða",
+        "description": "Samstarfsverkefni Vallaskóla og Tartu Raatuse skóla í Eistlandi fyrir 13–15 ára nemendur. Með hönnunarmiðuðu vísindanámi (DBSL) breyta nemendur ótta við gervigreind í gagnrýna og siðferðilega færni.",
+        "meta": "Umfang: 60 nemendur og 12 kennarar · 4 netviðburðir · 2 skiptivikur (Eistland kemur til Selfoss í apríl og Vallaskóli fer til Tartu í maí).",
+        "linkLabel": "Skoða áætlun AISERA →",
+        "linkUrl": "ferdir.html#aisera",
+        "contactTopic": ""
+      },
+      {
+        "tag": "Erasmus+ nemendaskipti · 2026–2027",
+        "color": "himinn",
+        "title": "Samstarf við Liminka / Tupos í Finnlandi",
+        "description": "Samstarfsverkefni við skóla í Tupos í bænum Liminka (sunnan við Oulu) með áherslu á velferð nemenda, samskipti heimilis og skóla og innsýn í evrópska menningu.",
+        "meta": "Fyrirkomulag: 5–7 daga dvöl hjá finnskum fjölskyldum og móttaka finnskra nemenda á Selfossi í september.",
+        "linkLabel": "Skrá áhuga á að gerast gestgjafi →",
+        "linkUrl": "",
+        "contactTopic": "Gerast gestgjafi fyrir erlenda nemendur"
+      },
+      {
+        "tag": "Starfsþróun kennara · Vorið 2026",
+        "color": "vatn",
+        "title": "Skuggaheimsóknir og útikennsla",
+        "description": "Kennarar og stjórnendur sóttu nýja þekkingu í Gustaf Adolf skóla í Tallinn (stærðfræðikennsla), á alþjóðlegt útikennslunámskeið í Svíþjóð og í heimsókn til Orivesi í Finnlandi.",
+        "meta": "",
+        "linkLabel": "Skoða allar ferðir 2022–2027 →",
+        "linkUrl": "ferdir.html",
+        "contactTopic": ""
+      },
+      {
+        "tag": "Móttaka gesta · 2025–2027",
+        "color": "jord",
+        "title": "Gestgjafar í Vallaskóla",
+        "description": "Vallaskóli tekur reglulega á móti erlendum kennurum, stjórnendum og nemum — meðal annars frá Slóveníu, Danmörku, Eistlandi, Finnlandi og Portúgal — allt frá dagsheimsókn upp í heilan mánuð.",
+        "meta": "",
+        "linkLabel": "Skipuleggja heimsókn til Vallaskóla →",
+        "linkUrl": "",
+        "contactTopic": "Erlendir samstarfsskólar / Heimsókn í Vallaskóla"
+      }
+    ]
+  },
+  "parents": {
+    "preHeader": "Fyrir nemendur og foreldra",
+    "title": "Umsóknarferli, viðmið og algengar spurningar",
+    "intro": "Alþjóðlegar námsferðir eru dýrmæt reynsla sem byggir á trausti, ábyrgð og góðum undirbúningi. Hér má sjá hvernig ferlið gengur fyrir sig og helstu viðmið skólans.",
+    "steps": [
+      { "title": "Kynning og umsókn", "text": "Nemendur kynna sér verkefnið, skyldur og kosti og sækja um þar sem þeir segja frá sér og áhuga sínum." },
+      { "title": "Undirbúningur og gestgjafar", "text": "Hópurinn vinnur forvinnu, kynnist samstarfsskólanum og fjölskyldur taka á móti erlendum gestum." },
+      { "title": "Heimsókn erlendis", "text": "5–7 daga námsdvöl með samstarfsverkefnum, heimsóknum í skóla og gistingu hjá fjölskyldum." },
+      { "title": "Eftirvinnsla og miðlun", "text": "Nemendur kynna reynslu sína og afrakstur verkefnisins fyrir samnemendum, foreldrum og nærsamfélagi." }
+    ],
+    "faqs": [
+      {
+        "question": "Hvaða viðmið (Erasmus krítería) gilda fyrir nemendur sem sækja um?",
+        "answer": "Yfirleitt fer blandaður hópur (t.d. 4–6 nemendur í minni ferðum eða stærri bekkjaskiptahópar í Nordplus). Helstu viðmið við val eru:",
+        "bullets": [
+          "Að geta átt samskipti á enskri tungu og tekið virkan þátt í fjölþjóðlegu verkefni.",
+          "Að vera tilbúin/n að gista heima hjá erlendri fjölskyldu og taka þátt í daglegu lífi hennar.",
+          "Að vera tilbúin/n til að taka á móti og hýsa gest frá samstarfslandi (þeir sem hýsa eru jafnan í forgangi).",
+          "Víðsýni, sjálfstæði og ábyrgð — nemendur eru fulltrúar skólans og þurfa að geta staðið á eigin fótum.",
+          "Vinnusemi í forvinnu og eftirvinnslu, þar með talið að kynna verkefnið eftir heimkomu.",
+          "Athugið að ekki er hægt að ábyrgjast að nánir vinir eða vinkonur fari saman í sömu ferð."
+        ]
+      },
+      {
+        "question": "Hvernig gengur að gerast gestgjafafjölskylda?",
+        "answer": "Þegar erlendir nemendur heimsækja Vallaskóla gista þeir hjá fjölskyldum nemenda okkar. Gestgjafar bjóða upp á hlýlegar móttökur, gistingu og daglega umgjörð utan skóladagskrár. Erasmus+ teymið aðstoðar við tengingu milli fjölskyldna með góðum fyrirvara. Nemendur sem hýsa gesti eru alltaf í forgangi þegar farið er utan.",
+        "bullets": []
+      },
+      {
+        "question": "Eru þetta skemmtiferðir eða námsferðir — og hvað kostar þátttaka?",
+        "answer": "Ferðir á vegum Erasmus+ og Nordplus eru náms- og samstarfsferðir þar sem unnið er að skýrum faglegum markmiðum áður en farið er út, á meðan á ferð stendur og við heimkomu. Ferða- og uppihaldsstyrkir koma frá Evrópusambandinu (Erasmus+) eða Norrænu ráðherranefndinni (Nordplus) í gegnum skólann, sem tryggir jafnt aðgengi nemenda.",
+        "bullets": []
+      },
+      {
+        "question": "Hvað þarf að koma fram í umsókn nemanda?",
+        "answer": "Í umsókn eru nemendur beðnir um að svara einföldum spurningum: Hver ert þú? Hvað finnst þér skemmtilegt? Og af hverju ætti að velja þig til að taka þátt í verkefninu?",
+        "bullets": []
+      }
+    ]
+  },
+  "team": {
+    "preHeader": "Skipulag og ábyrgð",
+    "title": "Erasmus+ teymi Vallaskóla",
+    "description": "Teymið starfar í umboði skólastjóra og fer með forsvar fyrir öll Evrópu- og Norðurlandaverkefni Vallaskóla — þar með talið náms- og kynnisferðir, móttöku erlendra gesta, umsóknir og skýrsluskil.",
+    "values": "Fagmennska í samskiptum · Gagnsæi og upplýsingagjöf · Gagnkvæm virðing · Alþjóðleg sýn",
+    "members": [
+      "Elsie Kristinsdóttir",
+      "Erna Stefnisdóttir",
+      "María Ágústsdóttir",
+      "Már Ingólfur Másson",
+      "Páll Sveinsson"
+    ]
+  },
+  "contact": {
+    "ctaPreHeader": "Hefur þú spurningar eða áhuga á samstarfi?",
+    "ctaTitle": "Hafðu samband við Vallaskóla um Erasmus+ og Nordplus",
+    "ctaText": "Hvort sem þú ert foreldri, nemandi, starfsmaður eða fulltrúi erlends samstarfsskóla tökum við fagnandi á móti öllum fyrirspurnum um alþjóðastarf Vallaskóla.",
+    "topics": [
+      "Almenn fyrirspurn um Erasmus+ og Nordplus",
+      "Nemendaferðir og umsóknir",
+      "Gerast gestgjafi fyrir erlenda nemendur",
+      "Nordplus og AISERA verkefnið",
+      "Erlendir samstarfsskólar / Heimsókn í Vallaskóla"
+    ]
+  },
+  "tripsPage": {
+    "preHeader": "Ferðasaga og samstarfslönd",
+    "title": "Ferðir, heimsóknir og reynslusögur",
+    "lead": "Frá 2022 hafa yfir 60 kennarar og stjórnendur og rúmlega 30 nemendur Vallaskóla heimsótt 10 lönd í Evrópu — auk þess sem við höfum tekið á móti fjölda erlendra gesta á Selfossi.",
+    "quoteText": "„Þegar nemendur okkar sitja í skólastofu í Slóveníu eða skoða sögulegar minjar á Möltu, læra þeir meira en bara tungumál og landafræði; þeir læra umburðarlyndi, samskiptahæfni og sjálfstæði.“",
+    "quoteAuthor": "— Már Ingólfur Másson, verkefnisstjóri náms og kennslu í eldri deild · Úr stefnuyfirlýsingu Vallaskóla",
+    "timeline": [
+      {
+        "year": "Skólaárið 2026–2027",
+        "categories": ["nordplus", "nemendur", "gestir"],
+        "badges": [
+          { "label": "Nordplus Junior", "color": "gras" },
+          { "label": "Erasmus+ nemendaskipti", "color": "himinn" }
+        ],
+        "title": "AISERA (Eistland) og Liminka / Tupos (Finnland)",
+        "paragraphs": [
+          "AISERA – Tartu Raatuse skóli í Eistlandi: 60 nemendur (13–15 ára) og 12 kennarar vinna saman gegn gervigreindarkvíða með 4 netviðburðum og tveimur skiptivikum (Eistland heimsækir Selfoss í apríl, Vallaskóli heimsækir Tartu í maí).",
+          "Liminka / Tupos í Finnlandi: Samstarf um velferð nemenda og samskipti heimilis og skóla. Finnskir nemendur heimsækja Vallaskóla í september og íslenskir nemendur dvelja 5–7 daga hjá finnskum fjölskyldum."
+        ],
+        "bullets": []
+      },
+      {
+        "year": "Skólaárið 2025–2026",
+        "categories": ["starfsfolk", "nemendur", "gestir"],
+        "badges": [
+          { "label": "15 þátttakendur erlendis", "color": "vatn" },
+          { "label": "Toppeinkunn hjá Rannís", "color": "jord" }
+        ],
+        "title": "Tallinn, Svíþjóð, Orivesi / Tupos og fjölmargar gestaheimsóknir",
+        "paragraphs": [],
+        "bullets": [
+          "Tallinn, Eistland (skuggaferð): Þrír kennarar heimsóttu Gustaf Adolf skóla til að skoða stærðfræðikennslu og eistneska skólamenningu.",
+          "Svíþjóð (námskeið): Fjórir kennarar sóttu alþjóðlegt útikennslunámskeið (Nature as a Fantastic Classroom).",
+          "Orivesi / Tupos, Finnland: Tveir stjórnendur fóru í skuggaheimsókn og 6 nemendur ásamt 2 kennurum fóru í nemendaverkefni.",
+          "eTwinning & Rannís: Kennari sótti eTwinning ráðstefnu og skólinn kynnti starf sitt á ársfundi Rannís í mars eftir að áfangaskýrsla fékk toppeinkunn.",
+          "Móttaka gesta: Kennarar og nemar frá Slóveníu, Danmörku, Eistlandi, Finnlandi og Portúgal heimsóttu Vallaskóla frá dagsparti upp í heilan mánuð."
+        ]
+      },
+      {
+        "year": "Skólaárið 2024–2025",
+        "categories": ["starfsfolk"],
+        "badges": [
+          { "label": "13 kennarar og stjórnendur", "color": "himinn" }
+        ],
+        "title": "Skuggaheimsóknir til Noregs, Danmerkur og Finnlands",
+        "paragraphs": [
+          "Þrettán starfsmenn Vallaskóla fóru í markvissar skuggaheimsóknir (Job Shadowing) til samstarfsskóla í Noregi, Danmörku (m.a. Skals) og Finnlandi til að spegla kennsluhætti, skólabrag og stjórnun."
+        ],
+        "bullets": []
+      },
+      {
+        "year": "Skólaárið 2023–2024",
+        "categories": ["nemendur", "starfsfolk"],
+        "badges": [
+          { "label": "14 nemendur", "color": "gras" },
+          { "label": "9 kennarar", "color": "himinn" }
+        ],
+        "title": "Slóvakía, Malta, Svíþjóð, Árósar og Noregur",
+        "paragraphs": [
+          "Nemendaferðir: 14 nemendur og 6 fylgdarkennarar fóru í námsferðir til Slóvakíu, Möltu og Svíþjóðar.",
+          "Skuggaheimsóknir: 9 kennarar heimsóttu samstarfsskóla í Árósum (Danmörku), Noregi og Svíþjóð."
+        ],
+        "bullets": []
+      },
+      {
+        "year": "Skólaárið 2022–2023",
+        "categories": ["nemendur", "starfsfolk"],
+        "badges": [
+          { "label": "Fyrsta ár faggildingar", "color": "vatn" },
+          { "label": "10 nemendur · 17 kennarar", "color": "gras" }
+        ],
+        "title": "Spánn, Þýskaland, Árósar, Malmö og Slóvenía",
+        "paragraphs": [
+          "Vallaskóli hóf Erasmus+ faggildinguna af krafti: 17 starfsmenn fóru í skuggaheimsóknir til Árósa, Malmö og Slóveníu, og 10 nemendur fóru í evrópskar námsferðir til Spánar og Þýskalands."
+        ],
+        "bullets": []
+      },
+      {
+        "year": "Ræturnar",
+        "categories": ["gestir"],
+        "badges": [
+          { "label": "Vinabæjarsamstarf", "color": "jord" }
+        ],
+        "title": "Fuglafjörður í Færeyjum",
+        "paragraphs": [
+          "Alþjóðasamvinna Vallaskóla á sér djúpar rætur, allt frá því að skólinn tók á móti fyrstu nemendunum frá vinabæ Selfoss, Fuglafirði í Færeyjum. Sú hefð að opna dyrnar og læra hvert af öðru er enn hjartað í starfinu."
+        ],
+        "bullets": []
+      }
+    ],
+    "aisera": {
+      "preHeader": "Nordplus Junior · 2026–2027",
+      "title": "AISERA: Sjálfstraust nemenda og minnkun gervigreindarkvíða",
+      "intro": "Students AI Self-Efficacy and Reduction of AI Anxiety er nýtt samstarfsverkefni Tartu Raatuse skóla í Eistlandi og Vallaskóla fyrir nemendur á aldrinum 13–15 ára.",
+      "cards": [
+        {
+          "tag": "Markmið",
+          "color": "gras",
+          "title": "Breyta ótta í gagnrýna færni",
+          "text": "Efla gervigreindarfærni og trú nemenda á eigin getu (self-efficacy), skapa styðjandi námsumhverfi og efla gagnrýna hugsun um siðfræði, hlutdrægni og falsfréttir."
+        },
+        {
+          "tag": "Aðferðafræði (DBSL)",
+          "color": "himinn",
+          "title": "Hönnunarmiðað vísindanám",
+          "text": "Nemendur vinna í 8 skrefa ferli — allt frá því að skilgreina vandamál yfir í vinnustofur um siðfræði gervigreindar, bjargráð gegn kvíða og að bera kennsl á falsfréttir."
+        },
+        {
+          "tag": "Áætlun 2026–2027",
+          "color": "vatn",
+          "title": "4 netviðburðir & 2 skiptivikur",
+          "text": "Netviðburðir hefjast 20. október. Í kjölfarið koma tveir skiptifundir þar sem 30 nemendur og 6 kennarar frá hvoru landi heimsækja samstarfsskólann í viku."
+        }
+      ]
+    },
+    "countries": [
+      {
+        "regionTag": "Norðurlöndin",
+        "color": "himinn",
+        "title": "Norðurlandasamstarf",
+        "list": [
+          "Danmörk (Árósar, Skals)",
+          "Svíþjóð (Malmö, útikennsla)",
+          "Noregur",
+          "Finnland (Orivesi, Liminka / Tupos)",
+          "Færeyjar (vinabærinn Fuglafjörður)"
+        ]
+      },
+      {
+        "regionTag": "Eystrasaltslöndin",
+        "color": "gras",
+        "title": "Nýsköpun og tækni",
+        "list": [
+          "Eistland — Tallinn (Gustaf Adolf skóli)",
+          "Eistland — Tartu (Tartu Raatuse skóli / AISERA)"
+        ]
+      },
+      {
+        "regionTag": "Mið- og Suður-Evrópa",
+        "color": "jord",
+        "title": "Menning og tungumál",
+        "list": [
+          "Slóvakía",
+          "Slóvenía",
+          "Þýskaland",
+          "Spánn",
+          "Malta"
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "euTitle": "Fjármagnað af Evrópusambandinu · Erasmus+",
+    "euDisclaimer": "Skoðanir og viðhorf sem hér koma fram eru eingöngu á ábyrgð höfunda og endurspegla ekki endilega sjónarmið Evrópusambandsins eða Rannís / Landsskrifstofu Erasmus+. Hvorki Evrópusambandið né styrkveitandi ber ábyrgð á þeim.",
+    "nordplusTitle": "Stutt af Nordplus Junior",
+    "nordplusDisclaimer": "Norræna menntaáætlunin Nordplus styður við samstarfsverkefni Vallaskóla við skóla á Norðurlöndum og í Eystrasaltsríkjunum (m.a. AISERA 2026–2027)."
+  }
+}

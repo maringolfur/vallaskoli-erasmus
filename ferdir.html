@@ -15,11 +15,13 @@
 
   <div class="top-bar">
     <div class="container top-bar__inner">
-      <span>Vallaskóli · Sólvellir 2, 800 Selfossi · Sveitarfélagið Árborg</span>
+      <span data-cms="site.topBarText">Vallaskóli · Sólvellir 2, 800 Selfossi · Sveitarfélagið Árborg</span>
       <div>
-        <a href="https://www.vallaskoli.is" target="_blank" rel="noopener">vallaskoli.is</a>
+        <a href="https://www.vallaskoli.is" data-cms-href="site.schoolWebsite" target="_blank" rel="noopener">vallaskoli.is</a>
         &nbsp;·&nbsp;
         <a href="embed.html">Google Sites útgáfa (C)</a>
+        &nbsp;·&nbsp;
+        <a href="admin.html">Stjórnborð</a>
       </div>
     </div>
   </div>
@@ -69,9 +71,9 @@
           <span aria-hidden="true">/</span>
           <span>Ferðir, verkefni og sögur (2022–2027)</span>
         </nav>
-        <span class="pre-header">Ferðasaga og samstarfslönd</span>
-        <h1>Ferðir, heimsóknir og reynslusögur</h1>
-        <p style="max-width: 68ch; font-size: 1.2rem; opacity: 0.94;">
+        <span class="pre-header" data-cms="tripsPage.preHeader">Ferðasaga og samstarfslönd</span>
+        <h1 data-cms="tripsPage.title">Ferðir, heimsóknir og reynslusögur</h1>
+        <p style="max-width: 68ch; font-size: 1.2rem; opacity: 0.94;" data-cms="tripsPage.lead">
           Frá 2022 hafa yfir 60 kennarar og stjórnendur og rúmlega 30 nemendur Vallaskóla heimsótt 10 lönd í Evrópu — auk þess sem við höfum tekið á móti fjölda erlendra gesta á Selfossi.
         </p>
       </div>
@@ -81,10 +83,10 @@
     <section class="section section--gray">
       <div class="container">
         <blockquote class="quote-card">
-          <p class="quote-card__text">
-            „Þegar nemendur okkar sitja í skólastofu í Slóveníu eða skoða sögulegar minjar á Möltu, læra þeir meira en bara tungumál og landafræði; <strong>þeir læra umburðarlyndi, samskiptahæfni og sjálfstæði.</strong>“
+          <p class="quote-card__text" data-cms="tripsPage.quoteText">
+            „Þegar nemendur okkar sitja í skólastofu í Slóveníu eða skoða sögulegar minjar á Möltu, læra þeir meira en bara tungumál og landafræði; þeir læra umburðarlyndi, samskiptahæfni og sjálfstæði.“
           </p>
-          <footer class="quote-card__author">
+          <footer class="quote-card__author" data-cms="tripsPage.quoteAuthor">
             — Már Ingólfur Másson, verkefnisstjóri náms og kennslu í eldri deild · Úr stefnuyfirlýsingu Vallaskóla
           </footer>
         </blockquote>
@@ -108,7 +110,7 @@
           <button type="button" class="filter-btn" data-filter="gestir" aria-pressed="false">Móttaka gesta</button>
         </div>
 
-        <div class="timeline">
+        <div class="timeline" id="cms-timeline">
           <!-- 2026-2027 -->
           <article class="timeline-item" data-category="nordplus nemendur gestir">
             <div class="timeline-item__top">
@@ -210,14 +212,14 @@
     <section id="aisera" class="section section--gras">
       <div class="container">
         <div class="section-header">
-          <span class="pre-header">Nordplus Junior · 2026–2027</span>
-          <h2>AISERA: Sjálfstraust nemenda og minnkun gervigreindarkvíða</h2>
-          <p>
-            <em>Students AI Self-Efficacy and Reduction of AI Anxiety</em> er nýtt samstarfsverkefni <strong>Tartu Raatuse skóla í Eistlandi</strong> og <strong>Vallaskóla</strong> fyrir nemendur á aldrinum 13–15 ára.
+          <span class="pre-header" data-cms="tripsPage.aisera.preHeader">Nordplus Junior · 2026–2027</span>
+          <h2 data-cms="tripsPage.aisera.title">AISERA: Sjálfstraust nemenda og minnkun gervigreindarkvíða</h2>
+          <p data-cms="tripsPage.aisera.intro">
+            Students AI Self-Efficacy and Reduction of AI Anxiety er nýtt samstarfsverkefni Tartu Raatuse skóla í Eistlandi og Vallaskóla fyrir nemendur á aldrinum 13–15 ára.
           </p>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-3" id="cms-aisera-cards">
           <div class="card card--gras">
             <div>
               <span class="tag tag--gras">Markmið</span>
@@ -260,7 +262,7 @@
           <p>Sum þessara landa hafa verið heimsótt oftar en einu sinni og skapað langvarandi vináttu- og fagleg tengsl.</p>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-3" id="cms-countries">
           <div class="card card--himinn">
             <div>
               <span class="tag tag--himinn">Norðurlöndin</span>
@@ -346,6 +348,7 @@
             <li><a href="index.html">Forsíða (Tillaga A)</a></li>
             <li><a href="ferdir.html">Ferðir, lönd og sögur 2022–2027 (Tillaga B)</a></li>
             <li><a href="embed.html">Innfellanleg Google Sites útgáfa (Tillaga C)</a></li>
+            <li><a href="admin.html">Stjórnborð (Admin)</a></li>
           </ul>
         </div>
         <div>

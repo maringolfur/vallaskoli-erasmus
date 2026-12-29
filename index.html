@@ -16,11 +16,13 @@
   <!-- Efri þjónustustika -->
   <div class="top-bar">
     <div class="container top-bar__inner">
-      <span>Vallaskóli · Sólvellir 2, 800 Selfossi · Sveitarfélagið Árborg</span>
+      <span data-cms="site.topBarText">Vallaskóli · Sólvellir 2, 800 Selfossi · Sveitarfélagið Árborg</span>
       <div>
-        <a href="https://www.vallaskoli.is" target="_blank" rel="noopener">vallaskoli.is</a>
+        <a href="https://www.vallaskoli.is" data-cms-href="site.schoolWebsite" target="_blank" rel="noopener">vallaskoli.is</a>
         &nbsp;·&nbsp;
         <a href="embed.html">Google Sites útgáfa (C)</a>
+        &nbsp;·&nbsp;
+        <a href="admin.html">Stjórnborð</a>
       </div>
     </div>
   </div>
@@ -37,8 +39,8 @@
           <circle cx="24" cy="12" r="2.5" fill="#FFFFFF"/>
         </svg>
         <span class="brand__text">
-          <span class="brand__title">Vallaskóli</span>
-          <span class="brand__subtitle">Erasmus+ og Nordplus</span>
+          <span class="brand__title" data-cms="site.schoolName">Vallaskóli</span>
+          <span class="brand__subtitle" data-cms="site.subtitle">Erasmus+ og Nordplus</span>
         </span>
       </a>
 
@@ -75,35 +77,35 @@
 
       <div class="container hero__grid">
         <div>
-          <span class="pre-header">Alþjóðastarf Vallaskóla</span>
-          <h1>Erasmus+ og Nordplus í Vallaskóla</h1>
-          <p class="hero__lead">
+          <span class="pre-header" data-cms="hero.preHeader">Alþjóðastarf Vallaskóla</span>
+          <h1 data-cms="hero.title">Erasmus+ og Nordplus í Vallaskóla</h1>
+          <p class="hero__lead" data-cms="hero.lead">
             Heimurinn er okkar kennslustofa. Frá árinu 2022 hefur Vallaskóli verið stoltur Erasmus+ faggiltur skóli þar sem alþjóðlegt samstarf, skuggaheimsóknir, nemendaskipti og norræn nýsköpun auðga daglegt skólastarf.
           </p>
           <div class="btn-group">
-            <button type="button" class="btn btn--primary" data-open-contact data-topic="Almenn fyrirspurn um Erasmus+ og Nordplus">
+            <button type="button" class="btn btn--primary" data-open-contact data-topic="Almenn fyrirspurn um Erasmus+ og Nordplus" data-cms="hero.primaryBtn">
               Hafa samband við skólann
             </button>
-            <a class="btn btn--secondary" href="ferdir.html">
+            <a class="btn btn--secondary" href="ferdir.html" data-cms="hero.secondaryBtn">
               Skoða ferðir og sögur (2022–2027)
             </a>
           </div>
         </div>
 
         <aside class="hero-panel" aria-label="Yfirlit um faggildingu og viðurkenningar">
-          <span class="hero-panel__tag">Faggilding 2022–2027 · KA121-SCH</span>
-          <h3>Lærdómssamfélag án landamæra</h3>
-          <p>
-            Áfangaskýrsla Vallaskóla hlaut <strong>toppeinkunn</strong> hjá Rannís og skólanum var boðið að kynna alþjóðastarf sitt á ársfundi Rannís. Á næsta skólaári bætist við nýtt <strong>Nordplus Junior</strong> samstarfsverkefni með Eistlandi.
+          <span class="hero-panel__tag" data-cms="hero.panelTag">Faggilding 2022–2027 · KA121-SCH</span>
+          <h3 data-cms="hero.panelTitle">Lærdómssamfélag án landamæra</h3>
+          <p data-cms="hero.panelText">
+            Áfangaskýrsla Vallaskóla hlaut toppeinkunn hjá Rannís og skólanum var boðið að kynna alþjóðastarf sitt á ársfundi Rannís. Á næsta skólaári bætist við nýtt Nordplus Junior samstarfsverkefni með Eistlandi.
           </p>
           <div class="hero-panel__meta">
             <div class="hero-panel__stat">
-              <strong>60+</strong>
-              <span>kennarar og stjórnendur erlendis</span>
+              <strong data-cms="hero.panelStat1Number">60+</strong>
+              <span data-cms="hero.panelStat1Label">kennarar og stjórnendur erlendis</span>
             </div>
             <div class="hero-panel__stat">
-              <strong>30+</strong>
-              <span>nemendur í námsferðum</span>
+              <strong data-cms="hero.panelStat2Number">30+</strong>
+              <span data-cms="hero.panelStat2Label">nemendur í námsferðum</span>
             </div>
           </div>
         </aside>
@@ -113,7 +115,7 @@
     <!-- Lykiltölur -->
     <section class="stats-strip" aria-label="Lykiltölur í alþjóðastarfi Vallaskóla">
       <div class="container">
-        <div class="stats-grid">
+        <div class="stats-grid" id="cms-stats">
           <div class="stat-item">
             <div class="stat-item__number">2022–2027</div>
             <div class="stat-item__label">Erasmus+ faggilding Vallaskóla</div>
@@ -138,9 +140,9 @@
     <section id="um-starfid" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="pre-header">Tvær sterkar áætlanir</span>
-          <h2>Um Erasmus+ og Nordplus í Vallaskóla</h2>
-          <p>
+          <span class="pre-header" data-cms="programs.preHeader">Tvær sterkar áætlanir</span>
+          <h2 data-cms="programs.title">Um Erasmus+ og Nordplus í Vallaskóla</h2>
+          <p data-cms="programs.intro">
             Alþjóðasamvinna á sér djúpar rætur í sögu Vallaskóla, allt frá heimsóknum frá vinabænum Fuglafirði í Færeyjum. Í dag byggjum við á þeim trausta grunni með virkri þátttöku í tveimur öflugum menntaáætlunum.
           </p>
         </div>
@@ -148,20 +150,20 @@
         <div class="grid-2">
           <article class="card card--himinn">
             <div>
-              <span class="tag tag--himinn">Evrópusamstarf · KA121-SCH</span>
-              <h3>Erasmus+</h3>
-              <p>
-                Erasmus+ er styrkjaáætlun Evrópusambandsins fyrir menntun, þjálfun, æskulýðsstarf og íþróttir. Á Íslandi er það <strong>Rannís</strong> sem hýsir Landsskrifstofu Erasmus+ og heldur utan um styrki og ráðgjöf.
+              <span class="tag tag--himinn" data-cms="programs.erasmusTag">Evrópusamstarf · KA121-SCH</span>
+              <h3 data-cms="programs.erasmusTitle">Erasmus+</h3>
+              <p data-cms="programs.erasmusP1">
+                Erasmus+ er styrkjaáætlun Evrópusambandsins fyrir menntun, þjálfun, æskulýðsstarf og íþróttir. Á Íslandi er það Rannís sem hýsir Landsskrifstofu Erasmus+ og heldur utan um styrki og ráðgjöf.
               </p>
-              <p>
-                Með Erasmus+ faggildingunni fara kennarar og stjórnendur Vallaskóla í <strong>skuggaheimsóknir</strong> (<em>Job Shadowing</em>) og á sérhæfð námskeið, nemendur fara í alþjóðlegar námsferðir og skólinn tekur á móti erlendum gestum.
+              <p data-cms="programs.erasmusP2">
+                Með Erasmus+ faggildingunni fara kennarar og stjórnendur Vallaskóla í skuggaheimsóknir (Job Shadowing) og á sérhæfð námskeið, nemendur fara í alþjóðlegar námsferðir og skólinn tekur á móti erlendum gestum.
               </p>
             </div>
             <div class="card__footer">
-              <a class="arrow-link" href="https://island.is/v/erasmusplus" target="_blank" rel="noopener">
+              <a class="arrow-link" href="https://island.is/v/erasmusplus" data-cms-href="site.erasmusIcelandUrl" target="_blank" rel="noopener">
                 Erasmus+ á Íslandi (Rannís) →
               </a>
-              <a class="arrow-link" href="https://erasmus-plus.ec.europa.eu/erasmus-programme-guide" target="_blank" rel="noopener">
+              <a class="arrow-link" href="https://erasmus-plus.ec.europa.eu/erasmus-programme-guide" data-cms-href="site.erasmusGuideUrl" target="_blank" rel="noopener">
                 Handbók Erasmus+ (Programme Guide) →
               </a>
             </div>
@@ -169,13 +171,13 @@
 
           <article class="card card--gras">
             <div>
-              <span class="tag tag--gras">Norrænt og eystrasaltssamstarf</span>
-              <h3>Nordplus</h3>
-              <p>
+              <span class="tag tag--gras" data-cms="programs.nordplusTag">Norrænt og eystrasaltssamstarf</span>
+              <h3 data-cms="programs.nordplusTitle">Nordplus</h3>
+              <p data-cms="programs.nordplusP1">
                 Nordplus er menntaáætlun Norrænu ráðherranefndarinnar sem styrkir samstarf skóla á Norðurlöndum og í Eystrasaltsríkjunum. Áherslan er á þekkingarmiðlun, nýsköpun í kennsluháttum og lifandi tengsl milli nemenda og kennara.
               </p>
-              <p>
-                Skólaárið 2026–2027 leiðir Vallaskóli, í samstarfi við <strong>Tartu Raatuse skóla í Eistlandi</strong>, Nordplus Junior verkefnið <strong>AISERA</strong> um sjálfstraust nemenda og minnkun gervigreindarkvíða.
+              <p data-cms="programs.nordplusP2">
+                Skólaárið 2026–2027 leiðir Vallaskóli, í samstarfi við Tartu Raatuse skóla í Eistlandi, Nordplus Junior verkefnið AISERA um sjálfstraust nemenda og minnkun gervigreindarkvíða.
               </p>
             </div>
             <div class="card__footer">
@@ -200,14 +202,14 @@
 
       <div class="container">
         <div class="section-header">
-          <span class="pre-header">Stefnuyfirlýsing um alþjóðasamstarf</span>
-          <h2>Vallaskóli: Glugginn til Evrópu</h2>
-          <p>
+          <span class="pre-header" data-cms="manifesto.preHeader">Stefnuyfirlýsing um alþjóðasamstarf</span>
+          <h2 data-cms="manifesto.title">Vallaskóli: Glugginn til Evrópu</h2>
+          <p data-cms="manifesto.intro">
             Alþjóðlegt samstarf er ekki aðeins verkefni á blaði heldur lifandi drifkraftur sem auðgar allt skólastarf Vallaskóla. Starfið byggir á fjórum meginstoðum.
           </p>
         </div>
 
-        <div class="grid-4">
+        <div class="grid-4" id="cms-pillars">
           <div class="card">
             <div>
               <span class="tag tag--vatn">Stoð 1</span>
@@ -255,14 +257,14 @@
     <section id="verkefni" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="pre-header">Verkefni og áherslur 2025–2027</span>
-          <h2>Hvað er á döfinni í alþjóðastarfinu?</h2>
-          <p>
-            Hér má sjá yfirlit yfir helstu samstarfsverkefni, nemendaferðir og starfsþróunarferðir Vallaskóla. Á undirsíðunni <em>Ferðir og sögur</em> er ítarleg tímalína frá árinu 2022.
+          <span class="pre-header" data-cms="projectsSection.preHeader">Verkefni og áherslur 2025–2027</span>
+          <h2 data-cms="projectsSection.title">Hvað er á döfinni í alþjóðastarfinu?</h2>
+          <p data-cms="projectsSection.intro">
+            Hér má sjá yfirlit yfir helstu samstarfsverkefni, nemendaferðir og starfsþróunarferðir Vallaskóla. Á undirsíðunni Ferðir og sögur er ítarleg tímalína frá árinu 2022.
           </p>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-2" id="cms-projects">
           <article class="card card--gras">
             <div>
               <span class="tag tag--gras">Nordplus Junior · 2026–2027</span>
@@ -342,15 +344,15 @@
     <section id="fyrir-foreldra" class="section section--himinn">
       <div class="container">
         <div class="section-header">
-          <span class="pre-header">Fyrir nemendur og foreldra</span>
-          <h2>Umsóknarferli, viðmið og algengar spurningar</h2>
-          <p>
+          <span class="pre-header" data-cms="parents.preHeader">Fyrir nemendur og foreldra</span>
+          <h2 data-cms="parents.title">Umsóknarferli, viðmið og algengar spurningar</h2>
+          <p data-cms="parents.intro">
             Alþjóðlegar námsferðir eru dýrmæt reynsla sem byggir á trausti, ábyrgð og góðum undirbúningi. Hér má sjá hvernig ferlið gengur fyrir sig og helstu viðmið skólans.
           </p>
         </div>
 
         <!-- Blær Steps -->
-        <div class="steps-grid" style="margin-bottom: 3rem;">
+        <div class="steps-grid" id="cms-steps" style="margin-bottom: 3rem;">
           <div class="step-card">
             <span class="step-card__num">1</span>
             <h5>Kynning og umsókn</h5>
@@ -374,7 +376,7 @@
         </div>
 
         <!-- Blær Accordion -->
-        <div class="accordion">
+        <div class="accordion" id="cms-faqs">
           <div class="accordion-item">
             <button class="accordion-trigger" type="button" aria-expanded="true" aria-controls="faq-1">
               <span>Hvaða viðmið (Erasmus krítería) gilda fyrir nemendur sem sækja um?</span>
@@ -437,20 +439,20 @@
       <div class="container">
         <div class="grid-2" style="align-items: start;">
           <div>
-            <span class="pre-header">Skipulag og ábyrgð</span>
-            <h2>Erasmus+ teymi Vallaskóla</h2>
-            <p>
+            <span class="pre-header" data-cms="team.preHeader">Skipulag og ábyrgð</span>
+            <h2 data-cms="team.title">Erasmus+ teymi Vallaskóla</h2>
+            <p data-cms="team.description">
               Teymið starfar í umboði skólastjóra og fer með forsvar fyrir öll Evrópu- og Norðurlandaverkefni Vallaskóla — þar með talið náms- og kynnisferðir, móttöku erlendra gesta, umsóknir og skýrsluskil.
             </p>
             <p class="p-small">
-              <strong>Leiðarljós teymisins:</strong> Fagmennska í samskiptum · Gagnsæi og upplýsingagjöf · Gagnkvæm virðing · Alþjóðleg sýn.
+              <strong>Leiðarljós teymisins:</strong> <span data-cms="team.values">Fagmennska í samskiptum · Gagnsæi og upplýsingagjöf · Gagnkvæm virðing · Alþjóðleg sýn</span>.
             </p>
           </div>
           <div class="card card--himinn">
             <div>
               <h4>Fulltrúar í Erasmus+ teyminu</h4>
               <p class="p-small">Hafðu samband við skólann eða teymið ef þú hefur spurningar um verkefni, heimsóknir eða samstarf.</p>
-              <div class="team-list">
+              <div class="team-list" id="cms-team-members">
                 <span class="team-pill">Elsie Kristinsdóttir</span>
                 <span class="team-pill">Erna Stefnisdóttir</span>
                 <span class="team-pill">María Ágústsdóttir</span>
@@ -468,16 +470,16 @@
       <div class="container">
         <div class="cta-banner">
           <div>
-            <span class="pre-header">Hefur þú spurningar eða áhuga á samstarfi?</span>
-            <h2>Hafðu samband við Vallaskóla um Erasmus+ og Nordplus</h2>
-            <p>
+            <span class="pre-header" data-cms="contact.ctaPreHeader">Hefur þú spurningar eða áhuga á samstarfi?</span>
+            <h2 data-cms="contact.ctaTitle">Hafðu samband við Vallaskóla um Erasmus+ og Nordplus</h2>
+            <p data-cms="contact.ctaText">
               Hvort sem þú ert foreldri, nemandi, starfsmaður eða fulltrúi erlends samstarfsskóla tökum við fagnandi á móti öllum fyrirspurnum um alþjóðastarf Vallaskóla.
             </p>
             <div class="btn-group">
               <button type="button" class="btn btn--white" data-open-contact data-topic="Almenn fyrirspurn um Erasmus+ og Nordplus">
                 Hafa samband við skólann
               </button>
-              <a class="btn btn--outline-white" href="mailto:vallaskoli@vallaskoli.is?subject=Fyrirspurn%20um%20Erasmus%2B%20og%20Nordplus">
+              <a class="btn btn--outline-white" href="mailto:vallaskoli@vallaskoli.is" data-cms-href="site.email" data-cms-href-prefix="mailto:">
                 Senda tölvupóst beint
               </a>
             </div>
@@ -485,9 +487,9 @@
 
           <div class="cta-banner__contact-box">
             <h5 style="color: #FFFFFF; margin-bottom: 0.75rem;">Beinar upplýsingar</h5>
-            <p style="color: rgba(255,255,255,0.92); margin-bottom: 0.5rem;"><strong>Vallaskóli</strong><br />Sólvellir 2, 800 Selfossi</p>
-            <p style="color: rgba(255,255,255,0.92); margin-bottom: 0.5rem;"><strong>Sími:</strong> <a href="tel:+3544805800">480 5800</a></p>
-            <p style="color: rgba(255,255,255,0.92); margin-bottom: 0;"><strong>Netfang:</strong> <a href="mailto:vallaskoli@vallaskoli.is">vallaskoli@vallaskoli.is</a></p>
+            <p style="color: rgba(255,255,255,0.92); margin-bottom: 0.5rem;"><strong data-cms="site.schoolName">Vallaskóli</strong><br /><span data-cms="site.address">Sólvellir 2, 800 Selfossi</span></p>
+            <p style="color: rgba(255,255,255,0.92); margin-bottom: 0.5rem;"><strong>Sími:</strong> <a href="tel:+3544805800" data-cms="site.phone">480 5800</a></p>
+            <p style="color: rgba(255,255,255,0.92); margin-bottom: 0;"><strong>Netfang:</strong> <a href="mailto:vallaskoli@vallaskoli.is" data-cms="site.email" data-cms-href="site.email" data-cms-href-prefix="mailto:">vallaskoli@vallaskoli.is</a></p>
           </div>
         </div>
       </div>
@@ -512,7 +514,7 @@
             <li><a href="index.html">Forsíða (Tillaga A)</a></li>
             <li><a href="ferdir.html">Ferðir, lönd og sögur 2022–2027 (Tillaga B)</a></li>
             <li><a href="embed.html">Innfellanleg Google Sites útgáfa (Tillaga C)</a></li>
-            <li><a href="#fyrir-foreldra">Umsóknarviðmið og spurningar</a></li>
+            <li><a href="admin.html">Stjórnborð (Admin)</a></li>
           </ul>
         </div>
         <div>
@@ -539,16 +541,16 @@
             </g>
           </svg>
           <div>
-            <div class="eu-badge__title">Fjármagnað af Evrópusambandinu · Erasmus+</div>
-            <p class="eu-badge__disclaimer">
+            <div class="eu-badge__title" data-cms="footer.euTitle">Fjármagnað af Evrópusambandinu · Erasmus+</div>
+            <p class="eu-badge__disclaimer" data-cms="footer.euDisclaimer">
               Skoðanir og viðhorf sem hér koma fram eru eingöngu á ábyrgð höfunda og endurspegla ekki endilega sjónarmið Evrópusambandsins eða Rannís / Landsskrifstofu Erasmus+. Hvorki Evrópusambandið né styrkveitandi ber ábyrgð á þeim.
             </p>
           </div>
         </div>
 
         <div class="nordplus-badge">
-          <div class="eu-badge__title">Stutt af Nordplus Junior</div>
-          <p class="eu-badge__disclaimer">
+          <div class="eu-badge__title" data-cms="footer.nordplusTitle">Stutt af Nordplus Junior</div>
+          <p class="eu-badge__disclaimer" data-cms="footer.nordplusDisclaimer">
             Norræna menntaáætlunin Nordplus styður við samstarfsverkefni Vallaskóla við skóla á Norðurlöndum og í Eystrasaltsríkjunum (m.a. AISERA 2026–2027).
           </p>
         </div>

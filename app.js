@@ -39,9 +39,15 @@ function showPreviewBanner() {
     '<strong>Forskoðun virk:</strong> Þú ert að skoða óvistaðar breytingar úr stjórnborðinu.' +
     '<div style="display:flex;gap:0.75rem;">' +
     '<a href="admin.html" style="color:#fff;font-weight:700;text-decoration:underline;">Til baka í stjórnborð</a>' +
-    '<a href="' + escapeHtml(window.location.pathname) + '" style="color:#fff;text-decoration:underline;">Loka forskoðun</a>' +
+    '<a href="' + escapeHtml(window.location.pathname) + '" id="cms-exit-preview" style="color:#fff;text-decoration:underline;">Loka forskoðun</a>' +
     '</div>';
   document.body.prepend(bar);
+  const exitLink = document.getElementById('cms-exit-preview');
+  if (exitLink) {
+    exitLink.addEventListener('click', () => {
+      localStorage.removeItem('vallaskoli_preview_content');
+    });
+  }
 }
 
 function hydrateSite(data) {

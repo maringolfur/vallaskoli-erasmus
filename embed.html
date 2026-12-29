@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vallaskóli – Erasmus+ og Nordplus (Google Sites útgáfa)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Martel:wght@700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ========================================================================
+       Tillaga C – Sjálfstæð einblöðungsútgáfa fyrir Google Sites (full-page-embed)
+       Allt CSS og JS innbyggt — tilbúið til að afrita beint í Google Sites Embed!
+       Fylgir útlitsreglum Blæs (blaer.arborg.is).
+       ======================================================================== */
+    :root {
+      --vatn: #012D98;
+      --vatn-linear: linear-gradient(90deg, #012D98 0%, #2978EF 100%);
+      --focus: #1659FD;
+      --grjot-100: #1F1F1F;
+      --grjot-80: #484848;
+      --grjot-60: #555555;
+      --grjot-30: #D1D1D1;
+      --grjot-20: #EFEFEF;
+      --grjot-10: #F8F9FB;
+      --sky: #FFFFFF;
+      --himinn: #2A9DD5;
+      --himinn-10: #F0F8FC;
+      --gras: #3FA173;
+      --gras-10: #F0F9F5;
+      --jord: #B96F46;
+      --jord-10: #FCF9F8;
+      --serif: 'Martel', Georgia, serif;
+      --sans: 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.58;
+      color: var(--grjot-100);
+      background: var(--sky);
+    }
+
+    h1, h2, h3 { font-family: var(--serif); font-weight: 700; margin: 0 0 0.75rem; color: var(--grjot-100); }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.75rem); line-height: 1.25; letter-spacing: -0.6px; }
+    h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.35; }
+    h3 { font-size: 1.25rem; line-height: 1.4; }
+    h4 { font-family: var(--sans); font-weight: 700; font-size: 1.1rem; margin: 0 0 0.4rem; }
+    p { margin: 0 0 0.9rem; color: var(--grjot-80); }
+    p:last-child { margin-bottom: 0; }
+    a { color: var(--vatn); }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Þétt innri flakkstika fyrir Google Sites */
+    .embed-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--sky);
+      border-bottom: 3px solid var(--vatn);
+      padding: 0.7rem 0;
+    }
+    .embed-nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .embed-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--serif);
+      font-weight: 700;
+      color: var(--vatn);
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+    .embed-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 2px solid transparent;
+      color: var(--grjot-80);
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.45rem 0.85rem;
+      cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--vatn); }
+    .tab-btn.is-active {
+      color: var(--vatn);
+      border-bottom-color: var(--vatn);
+      background: var(--himinn-10);
+    }
+
+    /* Blær hnappar (0px horn) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.65rem 1.3rem;
+      border: 2px solid var(--vatn);
+      border-radius: 0;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .btn--primary { background: var(--vatn); color: var(--sky); }
+    .btn--primary:hover { background: var(--vatn-linear); border-color: #2978EF; }
+    .btn--secondary { background: var(--sky); color: var(--vatn); }
+    .btn--secondary:hover { background: var(--vatn-linear); color: var(--sky); }
+    .btn--white { background: var(--sky); color: var(--vatn); border-color: var(--sky); }
+    .btn--white:hover { background: var(--himinn-10); }
+
+    /* Hero */
+    .embed-hero {
+      background: var(--grjot-10);
+      padding: 2.75rem 0;
+      border-bottom: 1px solid var(--grjot-30);
+    }
+    .pre {
+      display: inline-block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--vatn);
+      margin-bottom: 0.5rem;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1.75rem;
+    }
+    .stat {
+      background: var(--sky);
+      border: 1px solid var(--grjot-30);
+      border-top: 4px solid var(--vatn);
+      padding: 1rem 1.15rem;
+    }
+    .stat strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      color: var(--vatn);
+      line-height: 1.2;
+    }
+    .stat span { font-size: 0.875rem; color: var(--grjot-60); font-weight: 600; }
+
+    /* Flipasvæði */
+    .panel { padding: 2.5rem 0; }
+    .panel[hidden] { display: none; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.35rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+
+    .card {
+      background: var(--sky);
+      border: 1px solid var(--grjot-30);
+      border-top: 4px solid var(--vatn);
+      padding: 1.4rem;
+    }
+    .card--himinn { border-top-color: var(--himinn); background: linear-gradient(180deg, var(--himinn-10) 0%, #fff 90px); }
+    .card--gras { border-top-color: var(--gras); background: linear-gradient(180deg, var(--gras-10) 0%, #fff 90px); }
+    .card--jord { border-top-color: var(--jord); background: linear-gradient(180deg, var(--jord-10) 0%, #fff 90px); }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      margin-bottom: 0.65rem;
+      background: #E6ECF8;
+      color: var(--vatn);
+    }
+    .tag--gras { background: #E0F3EA; color: #1F6846; }
+    .tag--himinn { background: #E0F1F9; color: #126187; }
+    .tag--jord { background: #F8F1ED; color: #7C4426; }
+
+    .timeline {
+      border-left: 4px solid var(--vatn);
+      padding-left: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .t-item {
+      background: var(--grjot-10);
+      border: 1px solid var(--grjot-30);
+      padding: 1.25rem 1.4rem;
+    }
+    .t-year { font-family: var(--serif); font-weight: 700; color: var(--vatn); margin-bottom: 0.35rem; }
+
+    /* CTA borði */
+    .cta-box {
+      background: var(--vatn);
+      color: var(--sky);
+      padding: 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .cta-box h2, .cta-box p { color: var(--sky); }
+
+    /* Fótur + ESB */
+    .embed-footer {
+      background: var(--grjot-100);
+      color: rgba(255,255,255,0.85);
+      padding: 2rem 0;
+      font-size: 0.875rem;
+    }
+    .embed-footer a { color: #FFFFFF; }
+    .eu-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.16);
+      margin-bottom: 1rem;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(1, 20, 70, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+    .modal-bg[hidden] { display: none; }
+    .modal-box {
+      background: var(--sky);
+      border-top: 6px solid var(--vatn);
+      max-width: 520px;
+      width: 100%;
+      padding: 1.75rem;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      background: transparent;
+      border: 2px solid var(--grjot-30);
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+    .field { margin-bottom: 0.9rem; }
+    .field label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      border: 2px solid var(--grjot-30);
+      border-radius: 0;
+    }
+
+    @media (max-width: 780px) {
+      .stats, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="embed-nav">
+    <div class="wrap embed-nav__inner">
+      <a href="#top" class="embed-brand">
+        <svg width="32" height="32" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M6 4H42V24C42 35.5 24 44 24 44C24 44 6 35.5 6 24V4Z" fill="#012D98"/>
+          <path d="M12 22C16 19 20 25 24 22C28 19 32 25 36 22" stroke="#FFFFFF" stroke-width="3"/>
+        </svg>
+        <span>Vallaskóli · Erasmus+ &amp; Nordplus</span>
+      </a>
+
+      <nav class="embed-tabs" role="tablist" aria-label="Efnisflipar">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="yfirlit">Yfirlit &amp; Verkefni</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="timalina">Ferðir 2022–2027</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="foreldrar">Fyrir foreldra &amp; nemendur</button>
+        <button type="button" class="btn btn--primary" data-open-contact>Hafa samband</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="embed-hero">
+      <div class="wrap">
+        <span class="pre">Alþjóðastarf Vallaskóla · Sveitarfélagið Árborg</span>
+        <h1>Erasmus+ og Nordplus í Vallaskóla</h1>
+        <p style="max-width: 66ch;">
+          Heimurinn er okkar kennslustofa. Frá 2022 hefur Vallaskóli verið Erasmus+ faggiltur skóli (KA121-SCH) með toppeinkunn hjá Rannís og tekur auk þess þátt í norræna Nordplus samstarfinu.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.25rem;">
+          <button type="button" class="btn btn--primary" data-open-contact>Hafa samband við skólann</button>
+          <a class="btn btn--secondary" href="https://island.is/v/erasmusplus" target="_blank" rel="noopener">Erasmus+ á Íslandi</a>
+          <a class="btn btn--secondary" href="https://erasmus-plus.ec.europa.eu/erasmus-programme-guide" target="_blank" rel="noopener">Handbók Erasmus+</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong>2022–2027</strong><span>Erasmus+ faggilding</span></div>
+          <div class="stat"><strong>60+</strong><span>kennarar og stjórnendur</span></div>
+          <div class="stat"><strong>30+</strong><span>nemendur í námsferðum</span></div>
+          <div class="stat"><strong>10 lönd</strong><span>heimsótt í Evrópu</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flipi 1: Yfirlit og verkefni -->
+    <section class="panel" id="tab-yfirlit" role="tabpanel">
+      <div class="wrap">
+        <h2>Áætlanir og helstu verkefni 2025–2027</h2>
+        <div class="grid-2" style="margin-top:1.25rem;">
+          <article class="card card--himinn">
+            <span class="tag tag--himinn">Erasmus+ · KA121-SCH</span>
+            <h3>Faggilding, skuggaheimsóknir og nemendaskipti</h3>
+            <p>
+              Kennarar sækja skuggaheimsóknir (<em>Job Shadowing</em>) og sérhæfð námskeið, og nemendur kynnast jafnöldrum í Evrópu. Á næsta skólaári er m.a. unnið með skóla í <strong>Liminka / Tupos í Finnlandi</strong> um velferð nemenda og samskipti heimilis og skóla.
+            </p>
+          </article>
+
+          <article class="card card--gras">
+            <span class="tag tag--gras">Nordplus Junior · 2026–2027</span>
+            <h3>AISERA — Sjálfstraust nemenda &amp; gervigreind</h3>
+            <p>
+              Samstarf <strong>Vallaskóla</strong> og <strong>Tartu Raatuse skóla í Eistlandi</strong> fyrir 13–15 ára nemendur (60 nemendur og 12 kennarar). 4 netviðburðir og 2 skiptivikur (apríl á Selfossi, maí í Tartu) til að draga úr gervigreindarkvíða með DBSL-aðferð.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="tag">Stefnuyfirlýsing Vallaskóla</span>
+            <h3>Glugginn til Evrópu</h3>
+            <p>
+              1) Lærdómssamfélag án landamæra · 2) Heimsborgarar framtíðarinnar · 3) Traustur grunnur allt frá Fuglafirði í Færeyjum · 4) Eflumst saman sem fagfólk.
+            </p>
+          </article>
+
+          <article class="card card--jord">
+            <span class="tag tag--jord">Erasmus+ teymi Vallaskóla</span>
+            <h3>Fulltrúar og leiðarljós</h3>
+            <p>
+              <strong>Fulltrúar:</strong> Elsie Kristinsdóttir, Erna Stefnisdóttir, María Ágústsdóttir, Már Ingólfur Másson og Páll Sveinsson.<br />
+              <strong>Gildi:</strong> Fagmennska · Gagnsæi · Gagnkvæm virðing · Alþjóðleg sýn.
+            </p>
+          </article>
+        </div>
+
+        <div class="cta-box">
+          <div>
+            <h2 style="margin-bottom:0.35rem;">Viltu hafa samband við skólann um Erasmus+ eða Nordplus?</h2>
+            <p style="margin:0; opacity:0.92;">Vallaskóli · Sólvellir 2, 800 Selfossi · Sími 480 5800 · vallaskoli@vallaskoli.is</p>
+          </div>
+          <button type="button" class="btn btn--white" data-open-contact>Senda fyrirspurn</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flipi 2: Tímalína 2022-2027 -->
+    <section class="panel" id="tab-timalina" role="tabpanel" hidden>
+      <div class="wrap">
+        <h2>Ferðasaga og samstarfslönd (2022–2027)</h2>
+        <p style="margin-bottom:1.5rem;">
+          Vallaskóli hefur heimsótt <strong>Danmörku, Svíþjóð, Noreg, Finnland, Eistland, Slóvakíu, Slóveníu, Þýskaland, Spán og Möltu</strong> — auk rótgróins samstarfs við <strong>Fuglafjörð í Færeyjum</strong>.
+        </p>
+
+        <div class="timeline">
+          <div class="t-item">
+            <div class="t-year">2026–2027 · Nordplus Junior &amp; Erasmus+</div>
+            <p><strong>AISERA</strong> (Tartu Raatuse, Eistland — 60 nemendur &amp; 12 kennarar) og nemendaskipti við <strong>Liminka / Tupos í Finnlandi</strong> (finnskir gestir í sept. og ferð út).</p>
+          </div>
+          <div class="t-item">
+            <div class="t-year">2025–2026 · 15 þátttakendur erlendis &amp; toppeinkunn Rannís</div>
+            <p>Skuggaferð í stærðfræði til <strong>Gustaf Adolf skóla í Tallinn</strong>, útikennslunámskeið í <strong>Svíþjóð</strong>, heimsókn stjórnenda og 6 nemenda til <strong>Orivesi / Tupos í Finnlandi</strong>, eTwinning ráðstefna og móttaka gesta frá Slóveníu, Danmörku, Eistlandi, Finnlandi og Portúgal.</p>
+          </div>
+          <div class="t-item">
+            <div class="t-year">2024–2025 · 13 starfsmenn</div>
+            <p>Skuggaheimsóknir kennara og stjórnenda til <strong>Noregs, Danmerkur (m.a. Skals) og Finnlands</strong>.</p>
+          </div>
+          <div class="t-item">
+            <div class="t-year">2023–2024 · 14 nemendur &amp; 9 starfsmenn</div>
+            <p>Nemendaferðir til <strong>Slóvakíu, Möltu og Svíþjóðar</strong>; skuggaheimsóknir til <strong>Árósa, Noregs og Svíþjóðar</strong>.</p>
+          </div>
+          <div class="t-item">
+            <div class="t-year">2022–2023 · 10 nemendur &amp; 17 starfsmenn</div>
+            <p>Fyrsta ár faggildingar: nemendaferðir til <strong>Spánar og Þýskalands</strong>; skuggaheimsóknir til <strong>Árósa, Malmö og Slóveníu</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flipi 3: Fyrir foreldra og nemendur -->
+    <section class="panel" id="tab-foreldrar" role="tabpanel" hidden>
+      <div class="wrap">
+        <h2>Umsóknarviðmið (Erasmus krítería) og gestgjafar</h2>
+        <div class="grid-2" style="margin-top:1.25rem;">
+          <div class="card card--himinn">
+            <h4>Helstu viðmið fyrir nemendur</h4>
+            <ul style="margin:0.5rem 0 0; padding-left:1.2rem; color:var(--grjot-80);">
+              <li>Talandi á enska tungu og tilbúin/n í fjölþjóðlegt samstarf.</li>
+              <li>Tilbúin/n að gista heima hjá erlendri fjölskyldu og aðlagast ólíkri menningu.</li>
+              <li>Tilbúin/n að taka á móti og hýsa gest (þeir sem hýsa eru í forgangi).</li>
+              <li>Sjálfstæði, víðsýni og ábyrgð sem fulltrúi Vallaskóla.</li>
+              <li>Þátttaka í forvinnu og kynningu á verkefninu við heimkomu.</li>
+            </ul>
+          </div>
+          <div class="card card--gras">
+            <h4>Hvernig sækja nemendur um?</h4>
+            <p>
+              Þegar verkefni eru auglýst sækja nemendur um og svara einföldum spurningum: <em>Hver ert þú? Hvað finnst þér skemmtilegt? Og af hverju ætti að senda þig?</em>
+            </p>
+            <p>
+              Athugið að ferðir eru námsferðir (ekki skemmtiferðir) og ekki er hægt að ábyrgjast að vinir fari saman. Ferða- og uppihaldsstyrkir koma frá Erasmus+ eða Nordplus.
+            </p>
+            <button type="button" class="btn btn--primary" style="margin-top:0.75rem;" data-open-contact>Spyrja teymið / Skrá áhuga</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="embed-footer">
+    <div class="wrap">
+      <div class="eu-row">
+        <svg width="60" height="40" viewBox="0 0 81 54" style="flex-shrink:0;" role="img" aria-label="Fáni Evrópusambandsins">
+          <rect width="81" height="54" fill="#003399"/>
+          <g fill="#FFCC00" transform="translate(40.5,27)">
+            <circle cy="-18" r="2.1"/><circle cx="9" cy="-15.6" r="2.1"/><circle cx="15.6" cy="-9" r="2.1"/>
+            <circle cx="18" r="2.1"/><circle cx="15.6" cy="9" r="2.1"/><circle cx="9" cy="15.6" r="2.1"/>
+            <circle cy="18" r="2.1"/><circle cx="-9" cy="15.6" r="2.1"/><circle cx="-15.6" cy="9" r="2.1"/>
+            <circle cx="-18" r="2.1"/><circle cx="-15.6" cy="-9" r="2.1"/><circle cx="-9" cy="-15.6" r="2.1"/>
+          </g>
+        </svg>
+        <div>
+          <strong style="color:#fff;">Fjármagnað af Evrópusambandinu (Erasmus+) · Stutt af Nordplus Junior</strong><br />
+          <span>Skoðanir og viðhorf eru á ábyrgð höfunda og endurspegla ekki endilega sjónarmið Evrópusambandsins eða Rannís.</span>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+        <span>Vallaskóli · Sólvellir 2, 800 Selfossi · Sími 480 5800</span>
+        <span><a href="index.html">Full útgáfa (A)</a> · <a href="ferdir.html">Ferðasíða (B)</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Samskiptagluggi -->
+  <div id="embed-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="em-title" hidden>
+    <div class="modal-box">
+      <button type="button" class="close-btn" data-close-contact aria-label="Loka">×</button>
+      <span class="pre">Samskipti við Vallaskóla</span>
+      <h3 id="em-title">Hafa samband um Erasmus+ og Nordplus</h3>
+      <form id="embed-form">
+        <div class="field">
+          <label for="em-topic">Efni</label>
+          <select id="em-topic">
+            <option>Almenn fyrirspurn um Erasmus+ og Nordplus</option>
+            <option>Nemendaferðir og umsóknir</option>
+            <option>Gerast gestgjafi fyrir erlenda nemendur</option>
+            <option>Nordplus og AISERA verkefnið</option>
+            <option>Samstarfsskóli / Heimsókn í Vallaskóla</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="em-name">Nafn</label>
+          <input id="em-name" type="text" required placeholder="Fullt nafn" />
+        </div>
+        <div class="field">
+          <label for="em-msg">Skilaboð</label>
+          <textarea id="em-msg" rows="3" required placeholder="Skrifaðu spurningu eða erindi..."></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary">Opna tölvupóst til vallaskoli@vallaskoli.is</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('[data-tab]');
+      const panels = {
+        yfirlit: document.getElementById('tab-yfirlit'),
+        timalina: document.getElementById('tab-timalina'),
+        foreldrar: document.getElementById('tab-foreldrar')
+      };
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          tabs.forEach((t) => {
+            const active = t === btn;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          Object.keys(panels).forEach((k) => {
+            panels[k].hidden = k !== target;
+          });
+        });
+      });
+
+      const modal = document.getElementById('embed-modal');
+      document.querySelectorAll('[data-open-contact]').forEach((b) =>
+        b.addEventListener('click', () => { modal.hidden = false; })
+      );
+      document.querySelectorAll('[data-close-contact]').forEach((b) =>
+        b.addEventListener('click', () => { modal.hidden = true; })
+      );
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.hidden = true; });
+      document.getElementById('embed-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const topic = document.getElementById('em-topic').value;
+        const name = document.getElementById('em-name').value.trim();
+        const msg = document.getElementById('em-msg').value.trim();
+        const subject = 'Alþjóðastarf Vallaskóla: ' + topic;
+        const body = 'Góðan daginn Erasmus+ teymi Vallaskóla,\n\nNafn: ' + name + '\nEfni: ' + topic + '\n\n' + msg;
+        window.location.href = 'mailto:vallaskoli@vallaskoli.is?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      });
+    })();
+  </script>
+</body>
+</html>

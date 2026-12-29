@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Merki Vallaskóla">
+  <defs>
+    <clipPath id="v-circle">
+      <circle cx="50" cy="50" r="47" />
+    </clipPath>
+    <mask id="v-cutout">
+      <rect width="100" height="100" fill="#FFFFFF" />
+      <!-- Lárétt bil milli efri og neðri hluta -->
+      <rect x="0" y="63" width="100" height="7" fill="#000000" />
+      <!-- Höfuð (hringur) -->
+      <circle cx="50" cy="33" r="10" fill="#000000" />
+      <!-- V-laga faðmur / armar -->
+      <polygon points="7,27 50,55 93,27 50,82" fill="#000000" />
+    </mask>
+  </defs>
+  <g clip-path="url(#v-circle)" mask="url(#v-cutout)">
+    <!-- Efri blár hluti -->
+    <rect x="0" y="0" width="100" height="65" fill="#1689C9" />
+    <!-- Neðri ljósblár hluti -->
+    <rect x="0" y="65" width="100" height="35" fill="#7FBBE3" />
+  </g>
+</svg>

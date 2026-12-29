@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Martel:wght@700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/vallaskoli-logo.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -29,12 +30,7 @@
   <header class="site-header">
     <div class="container header-main">
       <a class="brand" href="index.html" aria-label="Vallaskóli – Erasmus+ og Nordplus forsíða">
-        <svg class="brand__crest" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M6 4H42V24C42 35.5 24 44 24 44C24 44 6 35.5 6 24V4Z" fill="#012D98"/>
-          <path d="M12 20C16 17 20 23 24 20C28 17 32 23 36 20" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="square"/>
-          <path d="M12 27C16 24 20 30 24 27C28 24 32 30 36 27" stroke="#BEE1F3" stroke-width="2.4" stroke-linecap="square"/>
-          <circle cx="24" cy="12" r="2.5" fill="#FFFFFF"/>
-        </svg>
+        <img class="brand__crest" src="assets/vallaskoli-logo.svg" alt="Merki Vallaskóla" width="46" height="46" />
         <span class="brand__text">
           <span class="brand__title">Vallaskóli</span>
           <span class="brand__subtitle">Erasmus+ og Nordplus</span>
@@ -339,7 +335,13 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>Vallaskóli · Alþjóðastarf</h4>
+          <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:0.85rem;">
+            <img src="assets/vallaskoli-logo.svg" alt="Merki Vallaskóla" width="44" height="44" />
+            <div>
+              <h4 style="margin:0;">Vallaskóli · Alþjóðastarf</h4>
+              <span style="font-size:0.875rem; color:#7FBBE3; font-style:italic;">Virðing – þekking – lífsgleði</span>
+            </div>
+          </div>
           <p>Sólvellir 2, 800 Selfossi · Sveitarfélagið Árborg<br />Sími: 480 5800 · vallaskoli@vallaskoli.is</p>
         </div>
         <div>

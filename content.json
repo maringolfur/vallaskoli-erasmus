@@ -213,7 +213,7 @@
     ]
   },
   "tripsPage": {
-    "preHeader": "Ferðasaga og samstarfslönd",
+    "preHeader": "Verkefni og samstarfsaðilar",
     "title": "Ferðir, heimsóknir og reynslusögur",
     "lead": "Frá 2022 hafa yfir 60 kennarar og stjórnendur og rúmlega 30 nemendur Vallaskóla heimsótt 10 lönd í Evrópu — auk þess sem við höfum tekið á móti fjölda erlendra gesta á Selfossi.",
     "quoteText": "„Þegar nemendur okkar sitja í skólastofu í Slóveníu eða skoða sögulegar minjar á Möltu, læra þeir meira en bara tungumál og landafræði; þeir læra umburðarlyndi, samskiptahæfni og sjálfstæði.“",
@@ -239,7 +239,7 @@
         "title": "AISERA (Eistland) og Liminka / Tupos (Finnland)",
         "paragraphs": [
           "AISERA – Tartu Raatuse skóli í Eistlandi: 60 nemendur (13–15 ára) og 12 kennarar vinna saman gegn gervigreindarkvíða með 4 netviðburðum og tveimur skiptivikum (Eistland heimsækir Selfoss í apríl, Vallaskóli heimsækir Tartu í maí).",
-          "Liminka / Tupos í Finnlandi: Samstarf um velferð nemenda og samskipti heimilis og skóla. Finnskir nemendur heimsækja Vallaskóla í september og íslenskir nemendur dvelja 5–7 daga hjá finnskum fjölskyldum."
+          "Liminka / Tupos í Finnlandi: Samstarf um velferð nemenda og samskipti heimilis og skóla. Finnskir nemendur heimsækja Vallaskóla í september og íslenskir nemendur dvelja 5–7 daga hjá finnskum fjölskyldum í febrúar."
         ],
         "bullets": []
       },
@@ -283,7 +283,8 @@
         ],
         "title": "Skuggaheimsóknir til Noregs, Danmerkur og Finnlands",
         "paragraphs": [
-          "Þrettán starfsmenn Vallaskóla fóru í markvissar skuggaheimsóknir (Job Shadowing) til samstarfsskóla í Noregi, Danmörku (m.a. Skals) og Finnlandi til að spegla kennsluhætti, skólabrag og stjórnun."
+          "Þrettán starfsmenn Vallaskóla fóru í skuggaheimsóknir (Job Shadowing) til samstarfsskóla í Noregi, Danmörku (m.a. Skals) og Finnlandi til að spegla kennsluhætti, skólabrag og stjórnun.",
+          "Þá fóru 4 kennarar á námskeið í Danmörku."
         ],
         "bullets": []
       },
@@ -335,7 +336,8 @@
       {
         "year": "Ræturnar",
         "categories": [
-          "gestir"
+          "gestir",
+          "starfsfolk"
         ],
         "badges": [
           {
@@ -345,9 +347,15 @@
         ],
         "title": "Fuglafjörður í Færeyjum",
         "paragraphs": [
-          "Alþjóðasamvinna Vallaskóla á sér djúpar rætur, allt frá því að skólinn tók á móti fyrstu nemendunum frá vinabæ Selfoss, Fuglafirði í Færeyjum. Sú hefð að opna dyrnar og læra hvert af öðru er enn hjartað í starfinu."
+          "Alþjóðasamvinna Vallaskóla á sér djúpar rætur, allt frá því að skólinn tók á móti fyrstu nemendunum frá vinabæ Selfoss, Fuglafirði í Færeyjum. Sú hefð að opna dyrnar og læra hvert af öðru er enn hjartað í starfinu.",
+          "Frá 2016 til 2020 voru farnar stakar skuggaheimsóknir til Danmerkur, Skotlands, Englands"
         ],
-        "bullets": []
+        "bullets": [
+          "2016 - Kaupmannahöfn og Malmö. Sameiginlegt verkefni skóla í Árborg. 3 kennarar frá Vallaskóla kynntu sér upplýsingatæknikennslu og móttöku nýrra nemenda í Kaupmannahöfn og Malmö",
+          "2016 - Edinborg 3 Sameiginlegt verkefni skóla í Árborg",
+          "2017 - Lundúnir. 4 kennarar í skuggaheimsóknir í Lundúnum. 4 skólar heimsóttir.",
+          "2019 - Árósar.  5 kennarar í skuggaheimsókn til Árósa. 4 skólar heimsóttir."
+        ]
       }
     ],
     "aisera": {

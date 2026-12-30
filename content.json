@@ -6,7 +6,7 @@
     "address": "Sólvellir 2, 800 Selfossi",
     "municipality": "Sveitarfélagið Árborg",
     "phone": "480 5800",
-    "email": "vallaskoli@vallaskoli.is",
+    "email": "mar@vallaskoli.is",
     "schoolWebsite": "https://www.vallaskoli.is",
     "erasmusIcelandUrl": "https://island.is/v/erasmusplus",
     "erasmusGuideUrl": "https://erasmus-plus.ec.europa.eu/erasmus-programme-guide",
@@ -15,9 +15,9 @@
   "hero": {
     "preHeader": "Alþjóðastarf Vallaskóla",
     "title": "Erasmus+ og Nordplus í Vallaskóla",
-    "lead": "Heimurinn er okkar kennslustofa. Frá árinu 2022 hefur Vallaskóli verið stoltur Erasmus+ faggiltur skóli þar sem alþjóðlegt samstarf, skuggaheimsóknir, nemendaskipti og norræn nýsköpun auðga daglegt skólastarf.",
+    "lead": "Heimurinn er okkar kennslustofa. Frá árinu 2022 hefur Vallaskóli verið stoltur Erasmus+ vottaður skóli þar sem alþjóðlegt samstarf, skuggaheimsóknir, nemendaskipti og norræn nýsköpun auðga skólastarf.",
     "primaryBtn": "Hafa samband við skólann",
-    "secondaryBtn": "Skoða ferðir og sögur (2022–2027)",
+    "secondaryBtn": "Verkefni og ferðir (2022–2027)",
     "panelTag": "Faggilding 2022–2027 · KA121-SCH",
     "panelTitle": "Lærdómssamfélag án landamæra",
     "panelText": "Áfangaskýrsla Vallaskóla hlaut toppeinkunn hjá Rannís og skólanum var boðið að kynna alþjóðastarf sitt á ársfundi Rannís. Á næsta skólaári bætist við nýtt Nordplus Junior samstarfsverkefni með Eistlandi.",
@@ -27,10 +27,22 @@
     "panelStat2Label": "nemendur í námsferðum"
   },
   "stats": [
-    { "number": "2022–2027", "label": "Erasmus+ faggilding Vallaskóla" },
-    { "number": "10 lönd", "label": "heimsótt um alla Evrópu" },
-    { "number": "60+", "label": "kennarar og stjórnendur í þróun" },
-    { "number": "30+", "label": "nemendur í evrópsku samstarfi" }
+    {
+      "number": "2022–2027",
+      "label": "Erasmus+ vottun Vallaskóla"
+    },
+    {
+      "number": "10 lönd",
+      "label": "heimsótt um alla Evrópu"
+    },
+    {
+      "number": "60+",
+      "label": "kennarar og stjórnendur í þróun"
+    },
+    {
+      "number": "30+",
+      "label": "nemendur í evrópsku samstarfi"
+    }
   ],
   "programs": {
     "preHeader": "Tvær sterkar áætlanir",
@@ -128,10 +140,22 @@
     "title": "Umsóknarferli, viðmið og algengar spurningar",
     "intro": "Alþjóðlegar námsferðir eru dýrmæt reynsla sem byggir á trausti, ábyrgð og góðum undirbúningi. Hér má sjá hvernig ferlið gengur fyrir sig og helstu viðmið skólans.",
     "steps": [
-      { "title": "Kynning og umsókn", "text": "Nemendur kynna sér verkefnið, skyldur og kosti og sækja um þar sem þeir segja frá sér og áhuga sínum." },
-      { "title": "Undirbúningur og gestgjafar", "text": "Hópurinn vinnur forvinnu, kynnist samstarfsskólanum og fjölskyldur taka á móti erlendum gestum." },
-      { "title": "Heimsókn erlendis", "text": "5–7 daga námsdvöl með samstarfsverkefnum, heimsóknum í skóla og gistingu hjá fjölskyldum." },
-      { "title": "Eftirvinnsla og miðlun", "text": "Nemendur kynna reynslu sína og afrakstur verkefnisins fyrir samnemendum, foreldrum og nærsamfélagi." }
+      {
+        "title": "Kynning og umsókn",
+        "text": "Nemendur kynna sér verkefnið, skyldur og kosti og sækja um þar sem þeir segja frá sér og áhuga sínum."
+      },
+      {
+        "title": "Undirbúningur og gestgjafar",
+        "text": "Hópurinn vinnur forvinnu, kynnist samstarfsskólanum og fjölskyldur taka á móti erlendum gestum."
+      },
+      {
+        "title": "Heimsókn erlendis",
+        "text": "5–7 daga námsdvöl með samstarfsverkefnum, heimsóknum í skóla og gistingu hjá fjölskyldum."
+      },
+      {
+        "title": "Eftirvinnsla og miðlun",
+        "text": "Nemendur kynna reynslu sína og afrakstur verkefnisins fyrir samnemendum, foreldrum og nærsamfélagi."
+      }
     ],
     "faqs": [
       {
@@ -197,10 +221,20 @@
     "timeline": [
       {
         "year": "Skólaárið 2026–2027",
-        "categories": ["nordplus", "nemendur", "gestir"],
+        "categories": [
+          "nordplus",
+          "nemendur",
+          "gestir"
+        ],
         "badges": [
-          { "label": "Nordplus Junior", "color": "gras" },
-          { "label": "Erasmus+ nemendaskipti", "color": "himinn" }
+          {
+            "label": "Nordplus Junior",
+            "color": "gras"
+          },
+          {
+            "label": "Erasmus+ nemendaskipti",
+            "color": "himinn"
+          }
         ],
         "title": "AISERA (Eistland) og Liminka / Tupos (Finnland)",
         "paragraphs": [
@@ -211,10 +245,20 @@
       },
       {
         "year": "Skólaárið 2025–2026",
-        "categories": ["starfsfolk", "nemendur", "gestir"],
+        "categories": [
+          "starfsfolk",
+          "nemendur",
+          "gestir"
+        ],
         "badges": [
-          { "label": "15 þátttakendur erlendis", "color": "vatn" },
-          { "label": "Toppeinkunn hjá Rannís", "color": "jord" }
+          {
+            "label": "15 þátttakendur erlendis",
+            "color": "vatn"
+          },
+          {
+            "label": "Toppeinkunn hjá Rannís",
+            "color": "jord"
+          }
         ],
         "title": "Tallinn, Svíþjóð, Orivesi / Tupos og fjölmargar gestaheimsóknir",
         "paragraphs": [],
@@ -228,9 +272,14 @@
       },
       {
         "year": "Skólaárið 2024–2025",
-        "categories": ["starfsfolk"],
+        "categories": [
+          "starfsfolk"
+        ],
         "badges": [
-          { "label": "13 kennarar og stjórnendur", "color": "himinn" }
+          {
+            "label": "13 kennarar og stjórnendur",
+            "color": "himinn"
+          }
         ],
         "title": "Skuggaheimsóknir til Noregs, Danmerkur og Finnlands",
         "paragraphs": [
@@ -240,10 +289,19 @@
       },
       {
         "year": "Skólaárið 2023–2024",
-        "categories": ["nemendur", "starfsfolk"],
+        "categories": [
+          "nemendur",
+          "starfsfolk"
+        ],
         "badges": [
-          { "label": "14 nemendur", "color": "gras" },
-          { "label": "9 kennarar", "color": "himinn" }
+          {
+            "label": "14 nemendur",
+            "color": "gras"
+          },
+          {
+            "label": "9 kennarar",
+            "color": "himinn"
+          }
         ],
         "title": "Slóvakía, Malta, Svíþjóð, Árósar og Noregur",
         "paragraphs": [
@@ -254,10 +312,19 @@
       },
       {
         "year": "Skólaárið 2022–2023",
-        "categories": ["nemendur", "starfsfolk"],
+        "categories": [
+          "nemendur",
+          "starfsfolk"
+        ],
         "badges": [
-          { "label": "Fyrsta ár faggildingar", "color": "vatn" },
-          { "label": "10 nemendur · 17 kennarar", "color": "gras" }
+          {
+            "label": "Fyrsta ár faggildingar",
+            "color": "vatn"
+          },
+          {
+            "label": "10 nemendur · 17 kennarar",
+            "color": "gras"
+          }
         ],
         "title": "Spánn, Þýskaland, Árósar, Malmö og Slóvenía",
         "paragraphs": [
@@ -267,9 +334,14 @@
       },
       {
         "year": "Ræturnar",
-        "categories": ["gestir"],
+        "categories": [
+          "gestir"
+        ],
         "badges": [
-          { "label": "Vinabæjarsamstarf", "color": "jord" }
+          {
+            "label": "Vinabæjarsamstarf",
+            "color": "jord"
+          }
         ],
         "title": "Fuglafjörður í Færeyjum",
         "paragraphs": [
